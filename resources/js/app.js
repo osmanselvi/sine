@@ -5,6 +5,7 @@ let userRole = window.SERVER_AUTH?.user?.role || localStorage.getItem('userRole'
 let currentLang = localStorage.getItem('siteLang') || 'tr';
 let currentSort = 'latest';
 let currentDecade = '';
+let currentAwardFilter = '';
 let currentPage = 1;
 let currentSearch = '';
 let cachedFilms = [];
@@ -188,6 +189,8 @@ function renderFilms(films, totalCount = null) {
         const genre = escapeHtml(film.genre || '');
         const director = escapeHtml(film.director || '');
         const avgRating = film.reviews_avg_rating ? Number(film.reviews_avg_rating).toFixed(1) : null;
+        const awardsCount = Number(film.awards_count || 0);
+        const latestAwardName = film.latest_award ? escapeHtml(film.latest_award.festival_name || '') : '';
         const posterUrl = escapeHtml(film.poster_url || `https://placehold.co/300x450/1e293b/f1f5f9?text=${encodeURIComponent(film.title || 'Film')}`);
 
         // Build compact multi-language title preview badges
@@ -210,6 +213,7 @@ function renderFilms(films, totalCount = null) {
                     ${year ? `<span class="absolute top-2 right-2 bg-black/75 text-xs px-2 py-0.5 rounded text-gray-200">${year}</span>` : ''}
                     <span class="absolute top-2 left-2 bg-primary/85 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded text-white">${escapeHtml(currentLang)}</span>
                     ${avgRating ? `<span class="absolute bottom-2 right-2 bg-black/85 border border-secondary/50 text-secondary text-[11px] font-bold px-2 py-0.5 rounded-md shadow">★ ${avgRating}</span>` : ''}
+                    ${awardsCount > 0 ? `<span class="absolute bottom-2 left-2 bg-secondary/90 text-[10px] font-bold px-1.5 py-0.5 rounded text-white shadow" title="${latestAwardName}">🏆 ${awardsCount}</span>` : ''}
                 </div>
                 <div class="p-3 flex-1 flex flex-col justify-between gap-1.5">
                     <div>
@@ -295,6 +299,25 @@ window.setFilmDecade = function (decade) {
     fetchFilms(currentSearch);
 };
 
+function updateAwardButtonsUI() {
+    document.querySelectorAll('[data-award-btn]').forEach(btn => {
+        const isSelected = btn.getAttribute('data-award-btn') === currentAwardFilter;
+        btn.classList.toggle('bg-secondary', isSelected);
+        btn.classList.toggle('bg-gray-900', !isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('text-gray-300', !isSelected);
+        btn.classList.toggle('border-secondary', isSelected);
+        btn.classList.toggle('border-gray-800', !isSelected);
+    });
+}
+
+window.setFilmAwardFilter = function (filter) {
+    currentAwardFilter = currentAwardFilter === filter ? '' : filter;
+    currentPage = 1;
+    updateAwardButtonsUI();
+    fetchFilms(currentSearch);
+};
+
 window.setFilmSort = function (sort) {
     currentSort = sort || 'latest';
     currentPage = 1;
@@ -326,6 +349,11 @@ async function fetchFilms(searchQuery = '') {
         if (currentDecade) {
             params.set('decade', currentDecade);
         }
+        if (currentAwardFilter === 'awarded') {
+            params.set('awarded', '1');
+        } else if (currentAwardFilter) {
+            params.set('festival', currentAwardFilter);
+        }
         if (currentSort && currentSort !== 'latest') {
             params.set('sort', currentSort);
         }
@@ -347,6 +375,8 @@ async function fetchFilms(searchQuery = '') {
             if (params.get('year')) labels.push(`Yıl: ${params.get('year')}`);
             if (params.get('decade')) labels.push(`Dönem: ${params.get('decade')}'ler`);
             if (params.get('country')) labels.push(`Ülke: ${params.get('country')}`);
+            if (params.get('awarded')) labels.push('🏆 Ödüllü Filmler');
+            if (params.get('festival')) labels.push(`Festival: ${params.get('festival')}`);
 
             if (labels.length > 0) {
                 filterLabel.textContent = labels.join(' • ');
@@ -452,6 +482,7 @@ async function fetchLatestReviews() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    initGlobalSearch();
     updateLangButtonsUI();
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -615,4 +646,192 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
+});
+
+// --- Küresel arama (üst çubuk + ana sayfa) ---
+function initGlobalSearch() {
+    const roots = document.querySelectorAll('[data-global-search-root]');
+
+    roots.forEach(root => {
+        const input = root.querySelector('[data-global-search]');
+        const dropdown = root.querySelector('[data-global-search-dropdown]');
+        if (!input || !dropdown) return;
+
+        let debounce = null;
+        let controller = null;
+        let activeIndex = -1;
+
+        const close = () => {
+            dropdown.classList.add('hidden');
+            input.setAttribute('aria-expanded', 'false');
+            activeIndex = -1;
+        };
+
+        const items = () => Array.from(dropdown.querySelectorAll('[data-search-item]'));
+
+        const paintActive = () => {
+            items().forEach((el, i) => {
+                el.classList.toggle('bg-gray-800', i === activeIndex);
+            });
+        };
+
+        const render = (data) => {
+            const groups = data.groups || {};
+            const labels = { films: '🎬 Filmler', people: '👤 Kişiler', articles: '✍ Yazılar', interviews: '🎙️ Röportajlar', collections: '🗂️ Seçkiler' };
+            let html = '';
+            let total = 0;
+            Object.keys(labels).forEach(key => {
+                const group = groups[key];
+                if (group && group.items && group.items.length) {
+                    total += group.items.length;
+                    html += `<div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">${labels[key]}</div>`;
+                    group.items.slice(0, 3).forEach(item => {
+                        html += `<a href="${escapeHtml(item.url || '#')}" data-search-item role="option" class="flex items-center gap-2 px-3 py-2 hover:bg-gray-800 transition-colors">
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-xs font-semibold text-white truncate">${escapeHtml(item.title || '')}</span>
+                                ${item.subtitle ? `<span class="block text-[10px] text-gray-400 truncate">${escapeHtml(item.subtitle)}</span>` : ''}
+                            </span>
+                            <span class="text-primary text-xs" aria-hidden="true">→</span>
+                        </a>`;
+                    });
+                }
+            });
+
+            if (total === 0) {
+                html = '<p class="px-3 py-4 text-xs text-gray-400 text-center">Sonuç bulunamadı</p>';
+            } else {
+                html += `<a href="/search?q=${encodeURIComponent(input.value.trim())}" data-search-item class="block text-center text-xs text-primary font-semibold py-2.5 border-t border-gray-800 hover:bg-gray-800/60">Tüm sonuçları gör →</a>`;
+            }
+
+            dropdown.innerHTML = html;
+            dropdown.classList.remove('hidden');
+            input.setAttribute('aria-expanded', 'true');
+            activeIndex = -1;
+            paintActive();
+        };
+
+        input.addEventListener('input', () => {
+            const query = input.value.trim();
+            clearTimeout(debounce);
+            if (controller) controller.abort();
+            if (query.length < 2) { close(); return; }
+            debounce = setTimeout(async () => {
+                controller = new AbortController();
+                try {
+                    const res = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=3`, {
+                        headers: { 'Accept': 'application/json' },
+                        signal: controller.signal,
+                    });
+                    if (res.ok) render(await res.json());
+                } catch (e) {
+                    if (e.name !== 'AbortError') console.error('Arama önerisi hatası:', e);
+                }
+            }, 300);
+        });
+
+        input.addEventListener('keydown', (e) => {
+            const list = items();
+            if (e.key === 'Escape') { close(); input.blur(); return; }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                if (!list.length) return;
+                e.preventDefault();
+                activeIndex = e.key === 'ArrowDown'
+                    ? Math.min(activeIndex + 1, list.length - 1)
+                    : Math.max(activeIndex - 1, 0);
+                paintActive();
+            } else if (e.key === 'Enter' && activeIndex >= 0 && list[activeIndex]) {
+                e.preventDefault();
+                window.location.href = list[activeIndex].getAttribute('href');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!root.contains(e.target)) close();
+        });
+    });
+
+    // Ana sayfa arama kutusu: Enter küresel sonuç sayfasına gider (yazarken film filtresi korunur)
+    const homeSearch = document.getElementById('searchInput');
+    if (homeSearch) {
+        homeSearch.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const q = homeSearch.value.trim();
+                window.location.href = q ? `/search?q=${encodeURIComponent(q)}` : '/search';
+            }
+        });
+    }
+}
+
+// --- Global medya lightbox'ları (video + stills) ---
+let __imageLightboxImages = [];
+let __imageLightboxIndex = 0;
+
+window.openVideoLightbox = function (embedUrl, title) {
+    const modal = document.getElementById('videoLightboxModal');
+    const iframe = document.getElementById('videoLightboxIframe');
+    const titleEl = document.getElementById('videoLightboxTitle');
+    if (!modal || !iframe || !embedUrl) return;
+    if (titleEl && title) titleEl.textContent = title;
+    iframe.title = title || 'Video';
+    iframe.src = embedUrl + (embedUrl.includes('?') ? '&autoplay=1' : '?autoplay=1');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+};
+
+window.closeVideoLightbox = function () {
+    const modal = document.getElementById('videoLightboxModal');
+    const iframe = document.getElementById('videoLightboxIframe');
+    if (!modal || !iframe) return;
+    iframe.src = '';
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+};
+
+function __paintImageLightbox() {
+    const img = document.getElementById('imageLightboxImg');
+    const caption = document.getElementById('imageLightboxCaption');
+    const counter = document.getElementById('imageLightboxCounter');
+    const item = __imageLightboxImages[__imageLightboxIndex];
+    if (!img || !item) return;
+    img.src = item.url || item.image_url || '';
+    img.alt = item.caption || 'Film karesi';
+    if (caption) caption.textContent = item.caption || '';
+    if (counter) counter.textContent = (__imageLightboxIndex + 1) + ' / ' + __imageLightboxImages.length;
+    const next = __imageLightboxImages[__imageLightboxIndex + 1];
+    if (next && (next.url || next.image_url)) { const pre = new Image(); pre.src = next.url || next.image_url; }
+}
+
+window.openImageLightbox = function (images, index) {
+    const modal = document.getElementById('imageLightboxModal');
+    if (!modal || !images || !images.length) return;
+    __imageLightboxImages = images;
+    __imageLightboxIndex = Math.max(0, Math.min(index || 0, images.length - 1));
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    __paintImageLightbox();
+};
+
+window.closeImageLightbox = function () {
+    const modal = document.getElementById('imageLightboxModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+};
+
+window.stepImageLightbox = function (direction) {
+    if (!__imageLightboxImages.length) return;
+    __imageLightboxIndex = ( __imageLightboxIndex + direction + __imageLightboxImages.length ) % __imageLightboxImages.length;
+    __paintImageLightbox();
+};
+
+document.addEventListener('keydown', (e) => {
+    const imageOpen = (() => { const m = document.getElementById('imageLightboxModal'); return m && !m.classList.contains('hidden'); })();
+    if (e.key === 'Escape') {
+        window.closeVideoLightbox && window.closeVideoLightbox();
+        window.closeImageLightbox && window.closeImageLightbox();
+        window.closeTrailerLightbox && window.closeTrailerLightbox();
+    }
+    if (imageOpen && e.key === 'ArrowRight') window.stepImageLightbox(1);
+    if (imageOpen && e.key === 'ArrowLeft') window.stepImageLightbox(-1);
 });

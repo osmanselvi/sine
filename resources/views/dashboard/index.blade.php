@@ -25,6 +25,9 @@
             </div>
 
             <div class="flex items-center gap-3">
+                @if($user->canApproveContent())
+                    <a href="{{ route('dashboard.people.index') }}" class="btn btn-sm btn-outline">👤 Kişiler</a>
+                @endif
                 <a href="{{ route('articles.index') }}" class="btn btn-sm btn-outline">Sinema Yazıları</a>
                 <a href="{{ route('profile.show') }}" class="btn btn-sm btn-outline">Arşivim</a>
                 <a href="{{ route('home') }}" class="btn btn-sm btn-primary">← Ana Sayfa</a>
@@ -95,6 +98,7 @@
                     </span>
                 </div>
 
+                @php $statusLabelMap = ['pending' => 'Onay Bekliyor', 'approved' => 'Yayında', 'rejected' => 'Reddedildi']; @endphp
                 <!-- Pending Films -->
                 <div class="space-y-3">
                     <h3 class="text-sm font-semibold text-primary">Onay Bekleyen Filmler ({{ $pendingFilms->count() }})</h3>
@@ -104,13 +108,28 @@
                                 <div class="font-semibold text-white text-sm">{{ $pFilm->title }} ({{ $pFilm->year }})</div>
                                 <div class="text-xs text-gray-400">Yönetmen: {{ $pFilm->director }} • Tür: {{ $pFilm->genre }} • Ülke: {{ $pFilm->country }}</div>
                                 <p class="text-xs text-gray-300 mt-1 line-clamp-2">{{ $pFilm->description }}</p>
+                                @php $statItem = $pFilm; @endphp
+                                @if($statItem->moderationLogs->isNotEmpty())
+                                    <p class="text-xs text-amber-300 mt-1">Son moderasyon notu: {{ $statItem->moderationLogs->first()->note ?? '—' }}</p>
+                                    <details class="mt-1">
+                                        <summary class="text-[11px] text-gray-400 hover:text-primary cursor-pointer">Moderasyon geçmişi ({{ $statItem->moderationLogs->count() }})</summary>
+                                        <ul class="mt-1 space-y-1 text-[11px] text-gray-400">
+                                            @foreach($statItem->moderationLogs->take(5) as $log)
+                                                <li>{{ $log->created_at?->format('d.m.Y H:i') }} • {{ $log->moderator?->name ?? 'Editör' }} • {{ $log->action }} @if($log->note) — “{{ $log->note }}” @endif</li>
+                                            @endforeach
+                                        </ul>
+                                    </details>
+                                @endif
+                                <span class="inline-block text-[10px] font-semibold border px-2 py-0.5 rounded-full mt-1 bg-gray-800 text-gray-300 border-gray-700">{{ $statusLabelMap[$pFilm->status] ?? $pFilm->status }}</span>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
+                                <a href="{{ route('dashboard.films.edit', $pFilm) }}" class="btn btn-sm btn-outline text-xs">{{ $pFilm->status === 'rejected' ? '✎ Düzenle ve yeniden gönder' : '✎ Düzenle' }}</a>
                                 <form method="POST" action="{{ route('dashboard.moderate') }}">
                                     @csrf
                                     <input type="hidden" name="type" value="film">
                                     <input type="hidden" name="id" value="{{ $pFilm->id }}">
                                     <input type="hidden" name="action" value="approve">
+                                    <input type="text" name="note" maxlength="1000" placeholder="Not (opsiyonel)" class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white w-36">
                                     <button type="submit" class="btn btn-sm bg-success text-white text-xs">✓ Onayla</button>
                                 </form>
                                 <form method="POST" action="{{ route('dashboard.moderate') }}">
@@ -118,6 +137,7 @@
                                     <input type="hidden" name="type" value="film">
                                     <input type="hidden" name="id" value="{{ $pFilm->id }}">
                                     <input type="hidden" name="action" value="reject">
+                                    <input type="text" name="note" required maxlength="1000" placeholder="Red nedeni (zorunlu)" class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white w-44">
                                     <button type="submit" class="btn btn-sm bg-danger text-white text-xs">✗ Reddet</button>
                                 </form>
                             </div>
@@ -138,13 +158,28 @@
                                     Konuk: {{ $pInt->interviewee_name }} ({{ $pInt->interviewee_role }}) • Film: {{ $pInt->film?->title }}
                                 </div>
                                 <p class="text-xs text-gray-300 mt-1 line-clamp-2">{{ $pInt->excerpt }}</p>
+                                @php $statItem = $pInt; @endphp
+                                @if($statItem->moderationLogs->isNotEmpty())
+                                    <p class="text-xs text-amber-300 mt-1">Son moderasyon notu: {{ $statItem->moderationLogs->first()->note ?? '—' }}</p>
+                                    <details class="mt-1">
+                                        <summary class="text-[11px] text-gray-400 hover:text-primary cursor-pointer">Moderasyon geçmişi ({{ $statItem->moderationLogs->count() }})</summary>
+                                        <ul class="mt-1 space-y-1 text-[11px] text-gray-400">
+                                            @foreach($statItem->moderationLogs->take(5) as $log)
+                                                <li>{{ $log->created_at?->format('d.m.Y H:i') }} • {{ $log->moderator?->name ?? 'Editör' }} • {{ $log->action }} @if($log->note) — “{{ $log->note }}” @endif</li>
+                                            @endforeach
+                                        </ul>
+                                    </details>
+                                @endif
+                                <span class="inline-block text-[10px] font-semibold border px-2 py-0.5 rounded-full mt-1 bg-gray-800 text-gray-300 border-gray-700">{{ $statusLabelMap[$pInt->status] ?? $pInt->status }}</span>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
+                                <a href="{{ route('dashboard.interviews.edit', $pInt) }}" class="btn btn-sm btn-outline text-xs">{{ $pInt->status === 'rejected' ? '✎ Düzenle ve yeniden gönder' : '✎ Düzenle' }}</a>
                                 <form method="POST" action="{{ route('dashboard.moderate') }}">
                                     @csrf
                                     <input type="hidden" name="type" value="interview">
                                     <input type="hidden" name="id" value="{{ $pInt->id }}">
                                     <input type="hidden" name="action" value="approve">
+                                    <input type="text" name="note" maxlength="1000" placeholder="Not (opsiyonel)" class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white w-36">
                                     <button type="submit" class="btn btn-sm bg-success text-white text-xs">✓ Onayla</button>
                                 </form>
                                 <form method="POST" action="{{ route('dashboard.moderate') }}">
@@ -152,6 +187,7 @@
                                     <input type="hidden" name="type" value="interview">
                                     <input type="hidden" name="id" value="{{ $pInt->id }}">
                                     <input type="hidden" name="action" value="reject">
+                                    <input type="text" name="note" required maxlength="1000" placeholder="Red nedeni (zorunlu)" class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white w-44">
                                     <button type="submit" class="btn btn-sm bg-danger text-white text-xs">✗ Reddet</button>
                                 </form>
                             </div>
@@ -172,13 +208,28 @@
                                     Yazar: {{ $pArt->author?->name }} • Kategori: {{ $pArt->category }}
                                 </div>
                                 <p class="text-xs text-gray-300 mt-1 line-clamp-2">{{ $pArt->excerpt }}</p>
+                                @php $statItem = $pArt; @endphp
+                                @if($statItem->moderationLogs->isNotEmpty())
+                                    <p class="text-xs text-amber-300 mt-1">Son moderasyon notu: {{ $statItem->moderationLogs->first()->note ?? '—' }}</p>
+                                    <details class="mt-1">
+                                        <summary class="text-[11px] text-gray-400 hover:text-primary cursor-pointer">Moderasyon geçmişi ({{ $statItem->moderationLogs->count() }})</summary>
+                                        <ul class="mt-1 space-y-1 text-[11px] text-gray-400">
+                                            @foreach($statItem->moderationLogs->take(5) as $log)
+                                                <li>{{ $log->created_at?->format('d.m.Y H:i') }} • {{ $log->moderator?->name ?? 'Editör' }} • {{ $log->action }} @if($log->note) — “{{ $log->note }}” @endif</li>
+                                            @endforeach
+                                        </ul>
+                                    </details>
+                                @endif
+                                <span class="inline-block text-[10px] font-semibold border px-2 py-0.5 rounded-full mt-1 bg-gray-800 text-gray-300 border-gray-700">{{ $statusLabelMap[$pArt->status] ?? $pArt->status }}</span>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
+                                <a href="{{ route('dashboard.articles.edit', $pArt) }}" class="btn btn-sm btn-outline text-xs">{{ $pArt->status === 'rejected' ? '✎ Düzenle ve yeniden gönder' : '✎ Düzenle' }}</a>
                                 <form method="POST" action="{{ route('dashboard.moderate') }}">
                                     @csrf
                                     <input type="hidden" name="type" value="article">
                                     <input type="hidden" name="id" value="{{ $pArt->id }}">
                                     <input type="hidden" name="action" value="approve">
+                                    <input type="text" name="note" maxlength="1000" placeholder="Not (opsiyonel)" class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white w-36">
                                     <button type="submit" class="btn btn-sm bg-success text-white text-xs">✓ Onayla</button>
                                 </form>
                                 <form method="POST" action="{{ route('dashboard.moderate') }}">
@@ -186,6 +237,7 @@
                                     <input type="hidden" name="type" value="article">
                                     <input type="hidden" name="id" value="{{ $pArt->id }}">
                                     <input type="hidden" name="action" value="reject">
+                                    <input type="text" name="note" required maxlength="1000" placeholder="Red nedeni (zorunlu)" class="bg-gray-950 border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white w-44">
                                     <button type="submit" class="btn btn-sm bg-danger text-white text-xs">✗ Reddet</button>
                                 </form>
                             </div>
@@ -196,6 +248,59 @@
                 </div>
             </section>
         @endif
+
+        <!-- Benim İçeriklerim (onaycı olmayan kullanıcılar) -->
+        @unless($user->canApproveContent())
+            @if($pendingFilms->isNotEmpty() || $pendingInterviews->isNotEmpty() || $pendingArticles->isNotEmpty())
+                @php $statusLabelMap = ['pending' => 'Onay Bekliyor', 'approved' => 'Yayında', 'rejected' => 'Reddedildi']; @endphp
+                <section class="bg-card border border-gray-800 rounded-2xl p-6 space-y-5" aria-label="Benim içeriklerim">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">📂 Benim İçeriklerim</h2>
+                        <p class="text-xs text-gray-400 mt-1">Gönderdiğiniz içeriklerin durumu, editör notları ve geçmişi.</p>
+                    </div>
+
+                    @foreach([['films' => $pendingFilms, 'label' => '🎬 Filmlerim'], ['interviews' => $pendingInterviews, 'label' => '🎙️ Röportajlarım'], ['articles' => $pendingArticles, 'label' => '✍ Yazılarım']] as $group)
+                        @if($group[array_key_first($group)]->isNotEmpty())
+                            <div class="space-y-2">
+                                <h3 class="text-sm font-semibold text-primary">{{ $group['label'] }} ({{ $group[array_key_first($group)]->count() }})</h3>
+                                @foreach($group[array_key_first($group)] as $statItem)
+                                    <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <span class="font-semibold text-white text-sm">{{ $statItem->title }}</span>
+                                                <span class="text-[10px] font-semibold border px-2 py-0.5 rounded-full {{ ($statItem->status ?? '') === 'approved' ? 'bg-success/20 text-success border-success/40' : (($statItem->status ?? '') === 'rejected' ? 'bg-danger/20 text-danger border-danger/40' : 'bg-secondary/20 text-secondary border-secondary/40') }}">
+                                                    {{ $statusLabelMap[$statItem->status] ?? $statItem->status }}
+                                                </span>
+                                            </div>
+                                            @if($statItem->moderationLogs->isNotEmpty())
+                                                <p class="text-xs text-amber-300 mt-1">Son moderasyon notu: {{ $statItem->moderationLogs->first()->note ?? '—' }}</p>
+                                                <details class="mt-1">
+                                                    <summary class="text-[11px] text-gray-400 hover:text-primary cursor-pointer">Moderasyon geçmişi ({{ $statItem->moderationLogs->count() }})</summary>
+                                                    <ul class="mt-1 space-y-1 text-[11px] text-gray-400">
+                                                        @foreach($statItem->moderationLogs->take(5) as $log)
+                                                            <li>{{ $log->created_at?->format('d.m.Y H:i') }} • {{ $log->moderator?->name ?? 'Editör' }} • {{ $log->action }} @if($log->note) — "{{ $log->note }}" @endif</li>
+                                                        @endforeach
+                                                    </ul>
+                                                </details>
+                                            @endif
+                                        </div>
+                                        <div class="shrink-0">
+                                            @if($statItem instanceof \App\Models\Film)
+                                                <a href="{{ route('dashboard.films.edit', $statItem) }}" class="btn btn-sm btn-outline text-xs">{{ $statItem->status === 'rejected' ? '✎ Düzenle ve yeniden gönder' : '✎ Düzenle' }}</a>
+                                            @elseif($statItem instanceof \App\Models\Interview)
+                                                <a href="{{ route('dashboard.interviews.edit', $statItem) }}" class="btn btn-sm btn-outline text-xs">{{ $statItem->status === 'rejected' ? '✎ Düzenle ve yeniden gönder' : '✎ Düzenle' }}</a>
+                                            @elseif($statItem instanceof \App\Models\Article)
+                                                <a href="{{ route('dashboard.articles.edit', $statItem) }}" class="btn btn-sm btn-outline text-xs">{{ $statItem->status === 'rejected' ? '✎ Düzenle ve yeniden gönder' : '✎ Düzenle' }}</a>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    @endforeach
+                </section>
+            @endif
+        @endunless
 
         <!-- 2. CONTENT ENTRY FORMS (Film, Interview, Cinema Article) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">

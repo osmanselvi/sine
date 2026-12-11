@@ -39,6 +39,21 @@ class User extends Authenticatable
     /**
      * Check if the user has an administrative role (admin or webadmin).
      */
+    /**
+     * Küratör/Sinefil grubu: profesyonel roller (admin, webadmin, yonetmen, yapimci).
+     * Null rol güvenlidir; ileride 'elestirmen' rolü eklenirse yalnızca burası güncellenir.
+     */
+    public function isCritic(): bool
+    {
+        if ($this->role === null) {
+            return false;
+        }
+
+        $roleValue = $this->role instanceof UserRole ? $this->role->value : (string) $this->role;
+
+        return $roleValue !== UserRole::Izleyici->value;
+    }
+
     public function hasAdminPrivileges(): bool
     {
         return $this->is_admin
@@ -149,6 +164,38 @@ class User extends Authenticatable
     public function likedReviews(): BelongsToMany
     {
         return $this->belongsToMany(Review::class, 'review_likes')->withTimestamps();
+    }
+
+    /**
+     * Articles liked by the user.
+     */
+    public function likedArticles(): BelongsToMany
+    {
+        return $this->belongsToMany(Article::class, 'article_likes')->withTimestamps();
+    }
+
+    /**
+     * Articles bookmarked by the user.
+     */
+    public function bookmarkedArticles(): BelongsToMany
+    {
+        return $this->belongsToMany(Article::class, 'article_bookmarks')->withTimestamps();
+    }
+
+    /**
+     * Interviews liked by the user.
+     */
+    public function likedInterviews(): BelongsToMany
+    {
+        return $this->belongsToMany(Interview::class, 'interview_likes')->withTimestamps();
+    }
+
+    /**
+     * Interviews bookmarked by the user.
+     */
+    public function bookmarkedInterviews(): BelongsToMany
+    {
+        return $this->belongsToMany(Interview::class, 'interview_bookmarks')->withTimestamps();
     }
 
     /**

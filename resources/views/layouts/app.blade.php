@@ -56,6 +56,14 @@
             @endforeach
         </div>
 
+        <div class="flex items-center gap-3 ml-auto">
+            @include('partials.global-search')
+            @auth
+                <a href="{{ route('feed') }}" class="hidden sm:inline-flex items-center bg-gray-900 border border-gray-700 hover:border-primary/60 text-gray-200 px-3 py-1.5 rounded-lg font-medium">📰 Akış</a>
+            @endauth
+            @include('partials.notification-bell')
+        </div>
+
         <!-- Hidden Google Translate engine synced via JS -->
         <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
     </div>
@@ -64,6 +72,8 @@
 @yield('content')
 
 @include('auth.modals')
+
+@include('partials.media-lightbox')
 
 <script type="text/javascript">
 function googleTranslateElementInit() {

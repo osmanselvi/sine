@@ -671,5 +671,11 @@ class DatabaseSeeder extends Seeder
             $yonetmenUser->favoriteFilms()->sync($syncFavs);
             $izleyiciUser->favoriteFilms()->sync($syncFavs);
         }
+
+        $this->call(FilmAwardSeeder::class);
+
+        if (app()->environment(['local', 'testing'])) {
+            $this->call(DemoSocialSeeder::class);
+        }
     }
 }

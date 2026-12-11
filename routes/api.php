@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\API\CommentController;
+use App\Http\Controllers\API\ArticleInteractionController;
 use App\Http\Controllers\API\FilmController;
 use App\Http\Controllers\API\FilmInteractionController;
+use App\Http\Controllers\API\InterviewInteractionController;
 use App\Http\Controllers\API\ReviewController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -28,6 +31,9 @@ Route::middleware(array_merge($sessionMiddleware, ['throttle:30,1']))->group(fun
 // Public film read routes
 Route::get('/films', [FilmController::class, 'index']);
 Route::get('/films/{film}', [FilmController::class, 'show']);
+
+// Küresel arama (herkese açık, yalnızca approved içerik)
+Route::get('/search', [SearchController::class, 'index']);
 
 // Public read routes for reviews and comments
 Route::get('/reviews', [ReviewController::class, 'index']);
@@ -80,4 +86,10 @@ Route::middleware(array_merge($sessionMiddleware, ['auth:sanctum']))->group(func
     Route::post('/comments', [CommentController::class, 'store']);
     Route::put('/comments/{comment}', [CommentController::class, 'update']);
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
+
+    // Article & interview interactions
+    Route::post('/articles/{article}/like', [ArticleInteractionController::class, 'toggleLike']);
+    Route::post('/articles/{article}/bookmark', [ArticleInteractionController::class, 'toggleBookmark']);
+    Route::post('/interviews/{interview}/like', [InterviewInteractionController::class, 'toggleLike']);
+    Route::post('/interviews/{interview}/bookmark', [InterviewInteractionController::class, 'toggleBookmark']);
 });

@@ -1,0 +1,756 @@
+{
+  "inception": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "interstellar": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/xbiycuc84TrieEWwkkuH2hoEa9S.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/xbiycuc84TrieEWwkkuH2hoEa9S.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/vVJeYMRam0o/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/vVJeYMRam0o/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/xbiycuc84TrieEWwkkuH2hoEa9S.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/xbiycuc84TrieEWwkkuH2hoEa9S.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "oppenheimer": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/mmZi0tyPFfbcCqEsJIPxVldCPOL.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/mmZi0tyPFfbcCqEsJIPxVldCPOL.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/HYkXAHr45Yk/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/HYkXAHr45Yk/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/mmZi0tyPFfbcCqEsJIPxVldCPOL.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/mmZi0tyPFfbcCqEsJIPxVldCPOL.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "the-dark-knight": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/7IPCEr7ifdH5CtU97QG7XgAAtOp.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/7IPCEr7ifdH5CtU97QG7XgAAtOp.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/xl2NZ0Bt7yQ/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/xl2NZ0Bt7yQ/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/7IPCEr7ifdH5CtU97QG7XgAAtOp.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/7IPCEr7ifdH5CtU97QG7XgAAtOp.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "the-prestige": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/wiSuje8hdVuwM0pvhtSFirCHmJF.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/wiSuje8hdVuwM0pvhtSFirCHmJF.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/wiSuje8hdVuwM0pvhtSFirCHmJF.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/wiSuje8hdVuwM0pvhtSFirCHmJF.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "mommy": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/zR1oHk9seg14nBF7JqaYeOeeTeY.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/zR1oHk9seg14nBF7JqaYeOeeTeY.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/48kU9KCMPEE/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/48kU9KCMPEE/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/zR1oHk9seg14nBF7JqaYeOeeTeY.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/zR1oHk9seg14nBF7JqaYeOeeTeY.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "we-need-to-talk-about-kevin": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/80E9JJPYUflfm8yDBuSiruqcq2e.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/80E9JJPYUflfm8yDBuSiruqcq2e.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/80E9JJPYUflfm8yDBuSiruqcq2e.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/80E9JJPYUflfm8yDBuSiruqcq2e.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "green-book": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/vEzS2VOhdpBIANoEYBHRvcaeBXD.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/vEzS2VOhdpBIANoEYBHRvcaeBXD.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/_rPFXcqBWuU/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/_rPFXcqBWuU/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/vEzS2VOhdpBIANoEYBHRvcaeBXD.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/vEzS2VOhdpBIANoEYBHRvcaeBXD.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "perfect-days": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/kl20QZje7hmD5nUVMgXAI67G32Y.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/kl20QZje7hmD5nUVMgXAI67G32Y.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/Gj2df79kSIs/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/Gj2df79kSIs/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/kl20QZje7hmD5nUVMgXAI67G32Y.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/kl20QZje7hmD5nUVMgXAI67G32Y.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "taxi-driver": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/pnPFEAOr8Spf1eQC8Cy5nLZWxuz.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/pnPFEAOr8Spf1eQC8Cy5nLZWxuz.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/pnPFEAOr8Spf1eQC8Cy5nLZWxuz.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/pnPFEAOr8Spf1eQC8Cy5nLZWxuz.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "goodfellas": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/oMPDt1rNLYEVRpigNLaiTnibVn8.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/oMPDt1rNLYEVRpigNLaiTnibVn8.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/JtkTArGirFM/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/JtkTArGirFM/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/oMPDt1rNLYEVRpigNLaiTnibVn8.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/oMPDt1rNLYEVRpigNLaiTnibVn8.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "the-departed": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/8dnfEnLpLJh7dRHnkN8AfIo4mpq.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/8dnfEnLpLJh7dRHnkN8AfIo4mpq.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/8dnfEnLpLJh7dRHnkN8AfIo4mpq.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/8dnfEnLpLJh7dRHnkN8AfIo4mpq.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "shutter-island": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/epp8lnSQEWe9cYQACEhBDZTY18L.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/epp8lnSQEWe9cYQACEhBDZTY18L.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/eDIphEz4RbQ/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/eDIphEz4RbQ/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/epp8lnSQEWe9cYQACEhBDZTY18L.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/epp8lnSQEWe9cYQACEhBDZTY18L.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "killers-of-the-flower-moon": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/ijShmTt5ITgeI7xvxc64g8jN15c.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/ijShmTt5ITgeI7xvxc64g8jN15c.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/A7vnbxi-JWk/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/A7vnbxi-JWk/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/ijShmTt5ITgeI7xvxc64g8jN15c.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/ijShmTt5ITgeI7xvxc64g8jN15c.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "pulp-fiction": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/AgY33Wtg4737MhYopJSFyKWhKsO.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/AgY33Wtg4737MhYopJSFyKWhKsO.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/AgY33Wtg4737MhYopJSFyKWhKsO.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/AgY33Wtg4737MhYopJSFyKWhKsO.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "inglourious-basterds": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/w3M2SpS71EBl3oXmUGHet2rCm71.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/w3M2SpS71EBl3oXmUGHet2rCm71.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/w3M2SpS71EBl3oXmUGHet2rCm71.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/w3M2SpS71EBl3oXmUGHet2rCm71.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "once-upon-a-time-in-hollywood": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/8irilDRdSFs93B5qyaPNbHiytt8.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/8irilDRdSFs93B5qyaPNbHiytt8.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/sKjLXbbw_GY/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/sKjLXbbw_GY/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/8irilDRdSFs93B5qyaPNbHiytt8.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/8irilDRdSFs93B5qyaPNbHiytt8.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "django-unchained": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/wjN6Cg2Ow7eP1HotskuDyVQQiKb.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/wjN6Cg2Ow7eP1HotskuDyVQQiKb.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/lrBGnY1F_1E/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/lrBGnY1F_1E/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/wjN6Cg2Ow7eP1HotskuDyVQQiKb.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/wjN6Cg2Ow7eP1HotskuDyVQQiKb.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "dune-part-two": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/tihf8Trht9zP3scmUQfvGlAY9FU.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/tihf8Trht9zP3scmUQfvGlAY9FU.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/j0e5Wnxs5BI/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/j0e5Wnxs5BI/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/tihf8Trht9zP3scmUQfvGlAY9FU.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/tihf8Trht9zP3scmUQfvGlAY9FU.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "arrival": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/gZbIAIOwkjapfhBGOzPMCdjdih3.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/gZbIAIOwkjapfhBGOzPMCdjdih3.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/hT5ZHqRBo_0/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/hT5ZHqRBo_0/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/gZbIAIOwkjapfhBGOzPMCdjdih3.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/gZbIAIOwkjapfhBGOzPMCdjdih3.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "blade-runner-2049": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/yTk0pkcjIRTbbAfJ12ZVW0Cebk0.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/yTk0pkcjIRTbbAfJ12ZVW0Cebk0.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/yTk0pkcjIRTbbAfJ12ZVW0Cebk0.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/yTk0pkcjIRTbbAfJ12ZVW0Cebk0.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "incendies": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/q7ENrpojpxczM5Um1VjMHdecBGZ.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/q7ENrpojpxczM5Um1VjMHdecBGZ.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/q7ENrpojpxczM5Um1VjMHdecBGZ.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/q7ENrpojpxczM5Um1VjMHdecBGZ.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "parasite": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/nx7TmJDMkgyBc09DVo5ze52Wt3F.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/nx7TmJDMkgyBc09DVo5ze52Wt3F.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/WlRWypBw3kw/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/WlRWypBw3kw/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/nx7TmJDMkgyBc09DVo5ze52Wt3F.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/nx7TmJDMkgyBc09DVo5ze52Wt3F.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "memories-of-murder": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/wrsf1ebQ6S4gVhjR9FJElfdxAjj.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/wrsf1ebQ6S4gVhjR9FJElfdxAjj.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/wrsf1ebQ6S4gVhjR9FJElfdxAjj.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/wrsf1ebQ6S4gVhjR9FJElfdxAjj.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "oldboy": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/xpa9ybm6tYGna5LseqSXvKpSSJn.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/xpa9ybm6tYGna5LseqSXvKpSSJn.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/xpa9ybm6tYGna5LseqSXvKpSSJn.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/xpa9ybm6tYGna5LseqSXvKpSSJn.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "the-handmaiden": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/90UG9Nt9EsvxA2eTdiIEIYJYl8z.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/90UG9Nt9EsvxA2eTdiIEIYJYl8z.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/-CbEYvEvXQ0/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/-CbEYvEvXQ0/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/90UG9Nt9EsvxA2eTdiIEIYJYl8z.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/90UG9Nt9EsvxA2eTdiIEIYJYl8z.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "in-the-mood-for-love": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/9UETA4cRpRc/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/9UETA4cRpRc/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "spirited-away": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/xvOEOMCzfV8qXkd1n1btZ8q4Psd.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/xvOEOMCzfV8qXkd1n1btZ8q4Psd.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/_5U_NsG6vr8/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/_5U_NsG6vr8/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/xvOEOMCzfV8qXkd1n1btZ8q4Psd.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/xvOEOMCzfV8qXkd1n1btZ8q4Psd.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "portrait-of-a-lady-on-fire": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/ja9eozg4rWOycs4q28M0dCwOaI.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/ja9eozg4rWOycs4q28M0dCwOaI.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/26zSenx2xzQ/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/26zSenx2xzQ/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/ja9eozg4rWOycs4q28M0dCwOaI.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/ja9eozg4rWOycs4q28M0dCwOaI.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "the-great-beauty": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/xcPEbePfSWOmkhbl64MJUTzKHFE.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/xcPEbePfSWOmkhbl64MJUTzKHFE.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/O5NnGtT-sOg/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/O5NnGtT-sOg/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/xcPEbePfSWOmkhbl64MJUTzKHFE.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/xcPEbePfSWOmkhbl64MJUTzKHFE.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "winter-sleep": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/y51wK57MWxxzJaMDUXBWDV2RlkU.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/y51wK57MWxxzJaMDUXBWDV2RlkU.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/uQ4pVSau2P4/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/uQ4pVSau2P4/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/y51wK57MWxxzJaMDUXBWDV2RlkU.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/y51wK57MWxxzJaMDUXBWDV2RlkU.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "once-upon-a-time-in-anatolia": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/tWZgd5cQmVhYlvWPV46ljBoWLDT.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/tWZgd5cQmVhYlvWPV46ljBoWLDT.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/tWZgd5cQmVhYlvWPV46ljBoWLDT.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/tWZgd5cQmVhYlvWPV46ljBoWLDT.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "the-wild-pear-tree": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/1uh8GqvjDYPs545zKToqjR0Pni4.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/1uh8GqvjDYPs545zKToqjR0Pni4.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/pqj29mPf4fI/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/pqj29mPf4fI/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/1uh8GqvjDYPs545zKToqjR0Pni4.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/1uh8GqvjDYPs545zKToqjR0Pni4.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  },
+  "about-dry-grasses": {
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/64tHqMoTc9RZKvEcBMAebdUB1R1.jpg",
+    "stills": [
+      {
+        "url": "https://image.tmdb.org/t/p/w800/64tHqMoTc9RZKvEcBMAebdUB1R1.jpg",
+        "caption": "Afiş"
+      },
+      {
+        "url": "https://img.youtube.com/vi/sWVNRJStorg/maxresdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://img.youtube.com/vi/sWVNRJStorg/hqdefault.jpg",
+        "caption": "Fragmandan kare"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/original/64tHqMoTc9RZKvEcBMAebdUB1R1.jpg",
+        "caption": "Afiş (orijinal boyut)"
+      },
+      {
+        "url": "https://image.tmdb.org/t/p/w500/64tHqMoTc9RZKvEcBMAebdUB1R1.jpg",
+        "caption": "Afiş"
+      }
+    ]
+  }
+}

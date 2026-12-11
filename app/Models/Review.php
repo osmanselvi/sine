@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Review extends Model
 {
@@ -20,6 +22,22 @@ class Review extends Model
             'contains_spoiler' => 'boolean',
             'translations' => 'array',
         ];
+    }
+
+    /**
+     * Moderation history for this review.
+     */
+    public function moderationLogs(): MorphMany
+    {
+        return $this->morphMany(ModerationLog::class, 'moderatable')->latest();
+    }
+
+    /**
+     * Scope a query to only include approved reviews.
+     */
+    public function scopeApproved(Builder $query): Builder
+    {
+        return $query->where('status', 'approved');
     }
 
     /**

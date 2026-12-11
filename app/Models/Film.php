@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Film extends Model
 {
@@ -16,7 +18,7 @@ class Film extends Model
         'director', 'writer', 'cinematographer', 'composer',
         'cast', 'poster_url', 'backdrop_url', 'trailer_url', 'status',
         'is_film_of_the_day', 'curator_pitch',
-        'created_by', 'approved_by', 'translations',
+        'created_by', 'approved_by', 'weighted_rating', 'translations',
     ];
 
     protected function casts(): array
@@ -24,6 +26,7 @@ class Film extends Model
         return [
             'translations' => 'array',
             'is_film_of_the_day' => 'boolean',
+            'weighted_rating' => 'decimal:2',
         ];
     }
 
@@ -40,6 +43,14 @@ class Film extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Moderation history for this content.
+     */
+    public function moderationLogs(): MorphMany
+    {
+        return $this->morphMany(ModerationLog::class, 'moderatable')->latest();
     }
 
     /**
@@ -117,6 +128,45 @@ class Film extends Model
     public function awards(): HasMany
     {
         return $this->hasMany(FilmAward::class);
+    }
+
+    /**
+     * The film's most recent award (by year).
+     */
+    public function latestAward(): HasOne
+    {
+        return $this->hasOne(FilmAward::class)->latestOfMany('year');
+    }
+
+    /**
+     * Gallery stills for this film, in display order.
+     */
+    public function stills(): HasMany
+    {
+        return $this->hasMany(FilmStill::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * Approved reviews written by critic/curator-role users.
+     */
+    public function criticReviews(): HasMany
+    {
+        return $this->reviews()->approved()
+            ->whereHas('user', fn ($q) => $q->whereIn('role', [
+                \App\Enums\UserRole::Admin->value,
+                \App\Enums\UserRole::WebAdmin->value,
+                \App\Enums\UserRole::Yonetmen->value,
+                \App\Enums\UserRole::Yapimci->value,
+            ]));
+    }
+
+    /**
+     * Approved reviews written by general audience users.
+     */
+    public function audienceReviews(): HasMany
+    {
+        return $this->reviews()->approved()
+            ->whereHas('user', fn ($q) => $q->where('role', \App\Enums\UserRole::Izleyici->value));
     }
 
     /**
@@ -240,41 +290,139 @@ class Film extends Model
     }
 
     /**
+     * Küratör/Sinefil grubunun ortalama puanı ve oy sayısı.
+     *
+     * @return array{average: ?float, count: int}
+     */
+    public function criticRating(): array
+    {
+        if ($this->relationLoaded('criticReviews')) {
+            $reviews = $this->criticReviews;
+
+            return [
+                'average' => $reviews->count() ? round((float) $reviews->avg('rating'), 2) : null,
+                'count' => $reviews->count(),
+            ];
+        }
+
+        $query = $this->criticReviews();
+        $count = $query->count();
+
+        return [
+            'average' => $count ? round((float) $query->avg('rating'), 2) : null,
+            'count' => $count,
+        ];
+    }
+
+    /**
+     * Genel izleyici grubunun ortalama puanı ve oy sayısı.
+     *
+     * @return array{average: ?float, count: int}
+     */
+    public function audienceRating(): array
+    {
+        if ($this->relationLoaded('audienceReviews')) {
+            $reviews = $this->audienceReviews;
+
+            return [
+                'average' => $reviews->count() ? round((float) $reviews->avg('rating'), 2) : null,
+                'count' => $reviews->count(),
+            ];
+        }
+
+        $query = $this->audienceReviews();
+        $count = $query->count();
+
+        return [
+            'average' => $count ? round((float) $query->avg('rating'), 2) : null,
+            'count' => $count,
+        ];
+    }
+
+    /**
+     * Bayesian weighted rating for a review subset (null below min votes).
+     */
+    private function bayesianForReviews(int $votes, ?float $rawAvg, float $priorMean, int $minVotes): ?float
+    {
+        if ($votes === 0 || $rawAvg === null) {
+            return null;
+        }
+
+        return round((($votes / ($votes + $minVotes)) * $rawAvg) + (($minVotes / ($votes + $minVotes)) * $priorMean), 2);
+    }
+
+    public function criticWeightedRating(): ?float
+    {
+        $rating = $this->criticRating();
+        if ($rating['count'] < 2) {
+            return null;
+        }
+
+        return $this->bayesianForReviews($rating['count'], $rating['average'], 8.4, 2);
+    }
+
+    public function audienceWeightedRating(): ?float
+    {
+        $rating = $this->audienceRating();
+        if ($rating['count'] < 5) {
+            return null;
+        }
+
+        return $this->bayesianForReviews($rating['count'], $rating['average'], 8.4, 5);
+    }
+
+    /**
      * Calculate the Bayesian weighted rating (WR = (v / (v + m)) * R + (m / (v + m)) * C).
+     * Önce önbelleklenmiş `weighted_rating` sütununu kullanır.
      */
     public function weightedRating(float $priorMean = 8.4, int $minVotes = 3): ?float
     {
-        $votes = $this->relationLoaded('reviews')
-            ? $this->reviews->count()
-            : $this->reviews()->count();
+        if ($this->weighted_rating !== null) {
+            return round((float) $this->weighted_rating, 2);
+        }
+
+        if ($this->relationLoaded('reviews')) {
+            $approved = $this->reviews->where('status', 'approved');
+            $votes = $approved->count();
+            if ($votes === 0) {
+                return null;
+            }
+
+            return $this->bayesianForReviews($votes, (float) $approved->avg('rating'), $priorMean, $minVotes);
+        }
+
+        $votes = $this->reviews()->approved()->count();
 
         if ($votes === 0) {
             return null;
         }
 
-        $rawAvg = (float) ($this->relationLoaded('reviews')
-            ? $this->reviews->avg('rating')
-            : $this->reviews()->avg('rating'));
+        $rawAvg = (float) $this->reviews()->approved()->avg('rating');
 
-        $weighted = (($votes / ($votes + $minVotes)) * $rawAvg)
-            + (($minVotes / ($votes + $minVotes)) * $priorMean);
-
-        return round($weighted, 2);
+        return $this->bayesianForReviews($votes, $rawAvg, $priorMean, $minVotes);
     }
 
     /**
-     * Convert standard YouTube watch/short URLs into an embeddable URL for the cinema lightbox.
+     * Persist the Bayesian weighted rating into the denormalized column.
+     */
+    public function recalculateWeightedRating(): void
+    {
+        $votes = $this->reviews()->approved()->count();
+        $value = null;
+
+        if ($votes > 0) {
+            $rawAvg = (float) $this->reviews()->approved()->avg('rating');
+            $value = round((($votes / ($votes + 3)) * $rawAvg) + ((3 / ($votes + 3)) * 8.4), 2);
+        }
+
+        $this->forceFill(['weighted_rating' => $value])->saveQuietly();
+    }
+
+    /**
+     * Convert the trailer URL (YouTube/Vimeo) into an embeddable URL.
      */
     public function embedTrailerUrl(): ?string
     {
-        if (! filled($this->trailer_url)) {
-            return null;
-        }
-
-        if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/', (string) $this->trailer_url, $matches)) {
-            return 'https://www.youtube.com/embed/'.$matches[1].'?rel=0';
-        }
-
-        return null;
+        return \App\Support\VideoEmbed::embedUrl($this->trailer_url ? (string) $this->trailer_url : null);
     }
 }

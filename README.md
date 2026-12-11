@@ -56,3 +56,47 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+---
+
+# Cinema Culture — Sinema Kültürü Platformu
+
+Laravel 13 + Tailwind CSS v4 + MySQL üzerinde çalışan, film eleştirileri, makaleler, röportajlar, koleksiyonlar ve festival arşivi barındıran Türkçe bir sinema platformu.
+
+## Kurulum
+
+```bash
+composer install
+npm install && npm run build
+cp .env.example .env   # DB ve TMDB_API_KEY ayarlarını yapın
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+Seed sonrası veri zenginleştirme (TMDB anahtarı yoksa fallback JSON kullanılır):
+
+```bash
+php artisan cinema:backfill-media
+php artisan cinema:enrich-credits
+php artisan cinema:enrich-people
+php artisan cinema:recalculate-ratings
+php artisan cinema:audit-data
+```
+
+- `FilmAwardSeeder` referans ödül verisini yükler (üretimde de çalıştırılabilir).
+- `DemoSocialSeeder` yalnızca `local`/`testing` ortamında çalışır; üretimde çalıştırmayın.
+
+## Test
+
+```bash
+php artisan test
+npm run build
+```
+
+## Notlar
+
+- TMDB anahtarı geçersizse zenginleştirme komutları `database/seeders/data/*.json` fallback verilerine düşer.
+- Closure tabanlı rotalar nedeniyle `route:cache` kullanılamaz; `config:cache` / `view:cache` önerilir.
+- Ayrıntılar: `document.md`, faz planları: `task0.md`–`task4.md`, eksik analizi: `yapilmayanlar.md`.

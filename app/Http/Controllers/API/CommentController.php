@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
 use App\Models\Comment;
+use App\Models\Interview;
+use App\Models\Review;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 
 class CommentController extends Controller
 {
@@ -15,7 +19,15 @@ class CommentController extends Controller
      */
     public function index(): JsonResponse
     {
-        $comments = Comment::with('user', 'review')->rootComments()->latest()->paginate(20);
+        $comments = Comment::with(['user', 'review', 'article', 'interview'])
+            ->rootComments()
+            ->where(function ($query) {
+                $query->whereHas('review', fn ($q) => $q->where('status', 'approved'))
+                    ->orWhereHas('article', fn ($q) => $q->where('status', 'approved'))
+                    ->orWhereHas('interview', fn ($q) => $q->where('status', 'approved'));
+            })
+            ->latest()
+            ->paginate(20);
 
         return response()->json([
             'success' => true,
@@ -29,35 +41,61 @@ class CommentController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        if (! $request->filled('user_id') && $request->user()) {
-            $request->merge(['user_id' => $request->user()->id]);
-        }
+        $user = $request->user();
 
         $validated = $request->validate([
-            'user_id' => 'required|exists:users,id',
-            'review_id' => 'required|exists:reviews,id',
+            'review_id' => 'nullable|integer|exists:reviews,id',
+            'article_id' => 'nullable|integer|exists:articles,id',
+            'interview_id' => 'nullable|integer|exists:interviews,id',
             'content' => 'required|string',
-            'parent_id' => ['nullable', 'integer', function ($attribute, $value, $fail) {
-                if ((int) $value === 0) {
-                    return;
-                }
-                if (! is_null($value) && ! is_numeric($value)) {
-                    return $fail('parent_id must be an integer or 0');
-                }
-                $comment = Comment::find($value);
-                if (! $comment) {
-                    return $fail('The selected parent comment is invalid.');
-                }
-            }],
+            'parent_id' => 'nullable|integer',
         ]);
 
-        $validated['parent_id'] = $validated['parent_id'] ?? 0;
+        $targets = collect(['review_id', 'article_id', 'interview_id'])
+            ->filter(fn (string $key) => filled($validated[$key] ?? null));
 
-        $comment = Comment::create($validated);
+        if ($targets->count() !== 1) {
+            throw ValidationException::withMessages([
+                'target' => 'Bir yoruma tam olarak bir hedef (eleştiri, makale veya röportaj) bağlanmalıdır.',
+            ]);
+        }
+
+        $targetKey = $targets->first();
+        $targetId = $validated[$targetKey];
+
+        $target = match ($targetKey) {
+            'review_id' => Review::find($targetId),
+            'article_id' => Article::find($targetId),
+            'interview_id' => Interview::find($targetId),
+        };
+
+        $isOwner = $target !== null && $target->user_id === $user->id;
+        abort_unless(
+            $target !== null
+                && ($target->status === 'approved' || $user->canApproveContent() || $isOwner),
+            404
+        );
+
+        $parentId = (int) ($validated['parent_id'] ?? 0);
+        if ($parentId > 0) {
+            $parent = Comment::find($parentId);
+            if (! $parent || (int) $parent->{$targetKey} !== (int) $targetId) {
+                throw ValidationException::withMessages([
+                    'parent_id' => 'Yanıtlanan yorum aynı içeriğe ait olmalıdır.',
+                ]);
+            }
+        }
+
+        $comment = Comment::create([
+            'user_id' => $user->id,
+            $targetKey => $targetId,
+            'content' => $validated['content'],
+            'parent_id' => $parentId,
+        ]);
 
         return response()->json([
             'success' => true,
-            'data' => $comment,
+            'data' => $comment->load('user'),
             'message' => 'Yorum başarıyla oluşturuldu',
         ], 201);
     }
@@ -65,11 +103,21 @@ class CommentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Comment $comment): JsonResponse
+    public function show(Request $request, Comment $comment): JsonResponse
     {
+        $target = $comment->review ?? $comment->article ?? $comment->interview;
+        $user = $request->user();
+
+        abort_unless(
+            $target !== null
+                && ($target->status === 'approved'
+                    || ($user && ($user->canApproveContent() || $target->user_id === $user->id))),
+            404
+        );
+
         return response()->json([
             'success' => true,
-            'data' => $comment,
+            'data' => $comment->load(['user', 'review', 'article', 'interview']),
             'message' => 'Yorum detayları',
         ]);
     }

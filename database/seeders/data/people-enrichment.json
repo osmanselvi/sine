@@ -1,0 +1,397 @@
+{
+  "Céline Sciamma": {
+    "bio": "Fransız senarist ve yönetmen. Dalga (2014), Alev Almış Bir Genç Kızın Portresi (2019) ve Küçük Anne (2021) filmleriyle tanınır; kadın karakterlerin iç dünyasını sade ve şiirsel bir dille anlatır.",
+    "birth_date": "1980-11-12",
+    "country": "Fransa",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/C%C3%A9line_Sciamma_%282022%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Wong Kar-wai": {
+    "bio": "Hong Konglu yönetmen ve senarist. Mood indirimli görsel dili, parçalı anlatısı ve zaman teması ile bilinir; Aşk Zamanı (2000) ve Chungking Ekspresi (1994) başlıca filmleridir.",
+    "birth_date": "1958-07-17",
+    "country": "Hong Kong",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Wong_Kar-wai_Berlin_cropped.jpg/250px-Wong_Kar-wai_Berlin_cropped.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Quentin Tarantino": {
+    "bio": "Amerikalı yönetmen ve senarist. Ucuz Roman (1994), Kill Bill ve Soysuzlar Çetesi gibi filmleri; diyalogları, doğrusal olmayan kurgusu ve popüler kültür göndermeleriyle tanınır.",
+    "birth_date": "1963-03-27",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Quentin_Tarantino_Django_2.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Martin Scorsese": {
+    "bio": "Amerikalı yönetmen. Taksi Şoförü, Sıkı Dostlar ve Dolunay Katilleri filmleriyle Amerikan sinemasının en etkili auteur'lerinden biridir; suç ve vicdan temalarını işler.",
+    "birth_date": "1942-11-17",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Martin_Scorsese-68749.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Park Chan-wook": {
+    "bio": "Güney Koreli yönetmen. İntikam üçlemesi (İhtiyar Delikanlı, Sympathy for Mr. Vengeance, Lady Vengeance) ve Hizmetçi filmleriyle tanınır; görsel açıdan çarpıcı, psikolojik gerilimler çeker.",
+    "birth_date": "1963-08-23",
+    "country": "Güney Kore",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Park_Chan-wook%2C_2026_Cannes_Film_Festival.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Lynne Ramsay": {
+    "bio": "İskoç yönetmen ve senarist. Kevin Hakkında Konuşmalıyız (2011) ve You Were Never Really Here filmleriyle tanınır; travma ve anneliği rahatsız edici bir gerçekçilikle anlatır.",
+    "birth_date": "1969-12-05",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Lynne_Ramsay_at_ADIFF_2018.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Paolo Sorrentino": {
+    "bio": "İtalyan yönetmen ve senarist. Muhteşem Güzellik (2013) ve Gençlik filmleriyle tanınır; Roma'nın şatafatı ve boşluğu üzerine görsel açıdan zengin anlatılar kurar.",
+    "birth_date": "1970-05-31",
+    "country": "İtalya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Paolo_Sorrentino_2018.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Wim Wenders": {
+    "bio": "Alman yönetmen. Paris, Texas ve Mükemmel Günler filmleriyle tanınır; yalnızlık, yolculuk ve gündelik hayatın şiirselliği üzerine çalışır.",
+    "birth_date": "1945-08-14",
+    "country": "Almanya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Wim_Wenders_at_Berlinale_2026.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Hayao Miyazaki": {
+    "bio": "Japon animatör ve yönetmen, Studio Ghibli'nin kurucusu. Ruhların Kaçışı (2001) ile Oscar kazandı; çocukluk, doğa ve büyüme temalarını işler.",
+    "birth_date": "1941-01-05",
+    "country": "Japonya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/HayaoMiyazakiCCJuly09.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Xavier Dolan": {
+    "bio": "Kanadalı yönetmen, senarist ve oyuncu. Mommy (2014) ile Cannes'da Jüri Ödülü kazandı; gençlik, aile ve kimlik temalarını canlı bir görsel dille anlatır.",
+    "birth_date": "1989-03-20",
+    "country": "Kanada",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Xavier_Dolan_Cannes_2016.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Peter Farrelly": {
+    "bio": "Amerikalı yönetmen ve senarist. Yeşil Rehber (2018) ile En İyi Film Oscar'ını kazandı; ırkçılık ve dostluk temalarını sıcak bir dille işler.",
+    "birth_date": "1956-12-17",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Peter_Farrelly_and_Bobby_Farrelly_at_the_2009_Tribeca_Film_Festival.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Cillian Murphy": {
+    "bio": "İrlandalı oyuncu. Oppenheimer (2023) performansıyla En İyi Erkek Oyuncu Oscar'ını kazandı; 28 Gün Sonra ve Peaky Blinders ile geniş kitlelerce tanındı.",
+    "birth_date": "1976-05-25",
+    "country": "İrlanda",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cillian_Murphy_at_the_London_premier_of_Steve_in_September_2025_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Emily Blunt": {
+    "bio": "İngiliz oyuncu. Oppenheimer'da Kitty Oppenheimer'ı, A Quiet Place serisinde Evelyn Abbott'ı canlandırdı; türler arası çok yönlü performanslarıyla tanınır.",
+    "birth_date": "1983-02-23",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Emily_Blunt_at_WWD_Style_Awards_2026-02.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Robert Downey Jr.": {
+    "bio": "Amerikalı oyuncu. Iron Man ile Marvel evreninin yüzü oldu; Oppenheimer'daki Lewis Strauss rolüyle En İyi Yardımcı Erkek Oyuncu Oscar'ını kazandı.",
+    "birth_date": "1965-04-04",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Florence Pugh": {
+    "bio": "İngiliz oyuncu. Küçük Kadınlar, Dune: Çöl Gezegeni Bölüm İki ve Oppenheimer filmleriyle kuşağının öne çıkan oyuncularındandır.",
+    "birth_date": "1996-01-03",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Florence_Pugh_2026.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Timothee Chalamet": {
+    "bio": "Amerikalı oyuncu. Beni Adınla Çağır, Dune serisi ve Wonka filmleriyle tanınır; genç kuşak sinemanın en çok konuşulan oyuncularındandır.",
+    "birth_date": "1995-12-27",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Timoth%C3%A9e_Chalamet_in_London_2025_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Zendaya": {
+    "bio": "Amerikalı oyuncu ve şarkıcı. Euphoria dizisindeki Rue rolüyle Emmy kazandı; Dune serisinde Chani'yi canlandırdı.",
+    "birth_date": "1996-09-01",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Zendaya-byPhilipRomano.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Christian Bale": {
+    "bio": "İngiliz oyuncu. Kara Şövalye üçlemesinde Batman'i canlandırdı; fiziksel dönüşümleri ve yoğun hazırlık süreciyle bilinen bir karakter oyuncusudur.",
+    "birth_date": "1974-01-30",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Christian_Bale-7837.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Heath Ledger": {
+    "bio": "Avustralyalı oyuncu. Kara Şövalye'deki Joker performansıyla ölümünden sonra En İyi Yardımcı Erkek Oyuncu Oscar'ını kazandı.",
+    "birth_date": "1979-04-04",
+    "country": "Avustralya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Heath_Ledger_%282%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Brad Pitt": {
+    "bio": "Amerikalı oyuncu ve yapımcı. Bir Zamanlar Hollywood'daki Cliff Booth rolüyle Oscar kazandı; Fight Club, Yedi ve 12 Maymun filmleriyle tanınır.",
+    "birth_date": "1963-12-18",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Margot Robbie": {
+    "bio": "Avustralyalı oyuncu ve yapımcı. Barbie, I, Tonya ve Bir Zamanlar Hollywood filmleriyle tanınır; yapım şirketi LuckyChap ile de üretmektedir.",
+    "birth_date": "1990-07-02",
+    "country": "Avustralya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Margot_Robbie_Wuthering_Heights_premiere_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Samuel L. Jackson": {
+    "bio": "Amerikalı oyuncu. Ucuz Roman'daki Jules Winnfield rolüyle büyük çıkış yaptı; Marvel evreninde Nick Fury'yi canlandırdı.",
+    "birth_date": "1948-12-21",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Samuel_L._Jackson_SDCC_2014_%28cropped_2%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Robert De Niro": {
+    "bio": "Amerikalı oyuncu. Taksi Şoförü, Sıkı Dostlar ve Casino filmleriyle Martin Scorsese'nin değişmez oyuncusudur; iki Oscar sahibidir.",
+    "birth_date": "1943-08-17",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Robert_de_Niro_Cannes_Film_Festival_%283x4_cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Joe Pesci": {
+    "bio": "Amerikalı oyuncu. Sıkı Dostlar'daki Tommy DeVito rolüyle En İyi Yardımcı Erkek Oyuncu Oscar'ını kazandı; komedi ve drama dengesindeki performanslarıyla tanınır.",
+    "birth_date": "1943-02-09",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/JoePesci-2009.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Tilda Swinton": {
+    "bio": "İngiliz oyuncu. Kevin Hakkında Konuşmalıyız ve Michael Clayton (Oscar) filmleriyle tanınır; zarif ve çok yönlü oyunculuğuyla bilinir.",
+    "birth_date": "1960-11-05",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Honor_Swinton_Byrne_by_Patrick_Lovell%2C_January_2020_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Jack Nicholson": {
+    "bio": "Amerikalı oyuncu. Guguk Kuşu, As Good as It Gets ve Köstebek filmleriyle üç Oscar kazandı; Amerikan sinemasının en ikonik oyuncularındandır.",
+    "birth_date": "1937-04-22",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Jack_Nicholson_2002.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Matt Damon": {
+    "bio": "Amerikalı oyuncu ve senarist. Can Dostum (Good Will Hunting) ile Oscar kazandı; Köstebek'te Colin Sullivan'ı canlandırdı.",
+    "birth_date": "1970-10-08",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Matt_Damon_and_Ben_Affleck_Laughing_in_Austin_During_the_Air_Premiere_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Mark Wahlberg": {
+    "bio": "Amerikalı oyuncu ve yapımcı. Köstebek'te Çavuş Dignam'ı canlandırdı; Boogie Nights ve The Fighter filmleriyle tanınır.",
+    "birth_date": "1971-06-05",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Donnie_Wahlberg_2010.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Viggo Mortensen": {
+    "bio": "Amerikalı oyuncu. Yüzüklerin Efendisi üçlemesinde Aragorn'u, Yeşil Rehber'de Tony Lip'i canlandırdı; çok dilli ve disiplinli bir karakter oyuncusudur.",
+    "birth_date": "1958-10-20",
+    "country": "ABD / Danimarka",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Viggo_Mortensen_Cannes_2016.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Mahershala Ali": {
+    "bio": "Amerikalı oyuncu. Yeşil Rehber ve Moonlight ile üst üste iki kez En İyi Yardımcı Erkek Oyuncu Oscar'ını kazandı.",
+    "birth_date": "1974-02-16",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Mahershala_Ali_at_TIFF_2026_01_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Amy Adams": {
+    "bio": "Amerikalı oyuncu. Geliş'teki Dr. Louise Banks rolüyle büyük övgü aldı; altı kez Oscar'a aday gösterildi.",
+    "birth_date": "1974-08-20",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Jeremy Renner": {
+    "bio": "Amerikalı oyuncu. Geliş'te Ian Donnelly'i, Marvel filmlerinde Hawkeye'ı canlandırdı; The Hurt Locker ile Oscar adaylığı aldı.",
+    "birth_date": "1971-01-07",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Jeremy_Renner_at_TIFF_2025_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Forest Whitaker": {
+    "bio": "Amerikalı oyuncu. Son Kral (The Last King of Scotland) ile En İyi Erkek Oyuncu Oscar'ını kazandı; Geliş'te Albay Weber'i canlandırdı.",
+    "birth_date": "1961-07-15",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Forest_Whitaker_TIFF_2026_02_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Ryan Gosling": {
+    "bio": "Kanadalı oyuncu. Blade Runner 2049'da Memur K'yı canlandırdı; Drive, La La Land ve Barbie filmleriyle tanınır.",
+    "birth_date": "1980-11-12",
+    "country": "Kanada",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/GoslingBFI081223_%2810_of_30%29_%2853389077811%29_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Harrison Ford": {
+    "bio": "Amerikalı oyuncu. Star Wars ve Indiana Jones serileriyle dünya çapında ünlendi; Blade Runner'da Rick Deckard'ı canlandırdı.",
+    "birth_date": "1942-07-13",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Harrison_Ford_-_Televerse_2025-03.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Ana de Armas": {
+    "bio": "Kübalı oyuncu. Blade Runner 2049'da Joi'yi canlandırdı; Blonde ve Knives Out filmleriyle uluslararası üne kavuştu.",
+    "birth_date": "1988-04-30",
+    "country": "Küba",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ana_de_Armas_%2854462619561%29_%28cropped_3%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Matthew McConaughey": {
+    "bio": "Amerikalı oyuncu. Yıldızlararası'nda Cooper'ı canlandırdı; Dallas Buyers Club ile En İyi Erkek Oyuncu Oscar'ını kazandı.",
+    "birth_date": "1969-11-04",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/2025_Camila_Alves_McConaughey_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Anne Hathaway": {
+    "bio": "Amerikalı oyuncu. Yıldızlararası'nda Dr. Amelia Brand'i canlandırdı; Les Misérables ile En İyi Yardımcı Kadın Oyuncu Oscar'ını kazandı.",
+    "birth_date": "1982-11-12",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/AnneHathaway-byPhilipRomano-Crop.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Jessica Chastain": {
+    "bio": "Amerikalı oyuncu. Yıldızlararası'nda Murph'ü canlandırdı; The Eyes of Tammy Faye ile Oscar kazandı.",
+    "birth_date": "1977-03-24",
+    "country": "ABD",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Jessica_Chastain-64631_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Michael Caine": {
+    "bio": "İngiliz oyuncu. Kara Şövalye üçlemesinde Alfred'i canlandırdı; Michael Clayton ve Hannah and Her Sisters ile iki Oscar kazandı.",
+    "birth_date": "1933-03-14",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Michael_Caine_1967_further_crop.tif",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Hugh Jackman": {
+    "bio": "Avustralyalı oyuncu. Prestij'de Robert Angier'i canlandırdı; X-Men serisinde Wolverine rolüyle dünya çapında ünlendi.",
+    "birth_date": "1968-10-12",
+    "country": "Avustralya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Hugh_Jackman_Is_This_Thing_On-68_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Tom Hardy": {
+    "bio": "İngiliz oyuncu. Başlangıç'ta Eames'i canlandırdı; Mad Max: Fury Road ve Dunkirk filmleriyle tanınır.",
+    "birth_date": "1977-09-15",
+    "country": "Birleşik Krallık",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Tom_Hardy_by_Gage_Skidmore_in_2018.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Marion Cotillard": {
+    "bio": "Fransız oyuncu. Başlangıç'ta Mal rolünü canlandırdı; Kara Gül (La Vie en Rose) ile En İyi Kadın Oyuncu Oscar'ını kazandı.",
+    "birth_date": "1975-09-30",
+    "country": "Fransa",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Marion_Cotillard_Cabourg_2017.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Ken Watanabe": {
+    "bio": "Japon oyuncu. Başlangıç'ta Saito'yu canlandırdı; Son Samuray filmiyle Oscar'a aday gösterildi.",
+    "birth_date": "1959-10-21",
+    "country": "Japonya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%E7%92%B0%E5%A2%83%E7%9C%81COOLBIZ%E6%9D%8F%E3%81%86%E3%81%A1%E3%82%8F%E7%AF%87_Anne_Watanabe_2017.png",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Song Kang-ho": {
+    "bio": "Güney Koreli oyuncu. Cinayet Günlüğü ve Parazit filmlerindeki başrolleriyle tanınır; Bong Joon-ho'nun sık birlikte çalıştığı oyuncudur.",
+    "birth_date": "1967-01-17",
+    "country": "Güney Kore",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Song_Gangho_2016.jpg/250px-Song_Gangho_2016.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Choi Min-sik": {
+    "bio": "Güney Koreli oyuncu. İhtiyar Delikanlı'daki Oh Dae-su rolüyle uluslararası üne kavuştu.",
+    "birth_date": "1962-04-30",
+    "country": "Güney Kore",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Choi_Min-sik.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Kim Tae-ri": {
+    "bio": "Güney Koreli oyuncu. Hizmetçi filmindeki Sook-hee rolüyle çıkış yaptı; aralarında en dikkat çeken genç oyunculardandır.",
+    "birth_date": "1990-04-24",
+    "country": "Güney Kore",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Kim_Tae-ri_in_April_2026_-_02.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Koji Yakusho": {
+    "bio": "Japon oyuncu. Mükemmel Günler'deki Hirayama rolüyle Cannes'da En İyi Erkek Oyuncu Ödülü'nü kazandı.",
+    "birth_date": "1956-01-01",
+    "country": "Japonya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Yakusho_Koji_from_%22Perfect_Days%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2023_%2853348111441%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Toni Servillo": {
+    "bio": "İtalyan oyuncu. Muhteşem Güzellik'teki Jep Gambardella rolüyle Avrupa sinemasının öne çıkan isimlerindendir.",
+    "birth_date": "1959-01-25",
+    "country": "İtalya",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Toni_Servillo_at_82nd_Venice_International_Film_Festival-1.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Lubna Azabal": {
+    "bio": "Belçikalı oyuncu. İçimdeki Yangın'da Nawal Marwan'ı canlandırdı; Avrupa ve Arap sinemasında dikkat çeken performanslarıyla tanınır.",
+    "birth_date": "1973-08-13",
+    "country": "Belçika",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Loubna_Azabal.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Merve Dizdar": {
+    "bio": "Türk oyuncu. Kuru Otlar Üstüne filmindeki Nuray rolüyle Cannes'da En İyi Kadın Oyuncu Ödülü'nü kazandı.",
+    "birth_date": "1986-06-25",
+    "country": "Türkiye",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Merve_Dizdar_%28cropped%29.png",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Murat Cemcir": {
+    "bio": "Türk oyuncu. Ahlat Ağacı'nda İdris'i canlandırdı; Düğün Dernek ve Çalgı Çengi filmleriyle komedi alanında ünlendi.",
+    "birth_date": "1976-11-30",
+    "country": "Türkiye",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Murat_Cemcir.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Doğu Demirkol": {
+    "bio": "Türk oyuncu ve komedyen. Ahlat Ağacı'nda Sinan'ı canlandırdı; stand-up ve sinema çalışmalarıyla tanınır.",
+    "birth_date": "1985-09-06",
+    "country": "Türkiye"
+  },
+  "Melisa Sözen": {
+    "bio": "Türk oyuncu. Kış Uykusu'nda Nihal'i canlandırdı; televizyon ve sinema projeleriyle tanınır.",
+    "birth_date": "1985-07-06",
+    "country": "Türkiye"
+  },
+  "Demet Akbağ": {
+    "bio": "Türk oyuncu. Kış Uykusu'nda Necla'yı canlandırdı; tiyatro ve sinemadaki uzun kariyeriyle tanınır.",
+    "birth_date": "1959-12-23",
+    "country": "Türkiye",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/DEMET_AKBA%C4%9E_%286850020242%29_%28cropped%29.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Yılmaz Erdoğan": {
+    "bio": "Türk oyuncu, yönetmen ve senarist. Bir Zamanlar Anadolu'da'da Komiser Naci'yi canlandırdı; BKM'nin kurucusudur.",
+    "birth_date": "1967-11-04",
+    "country": "Türkiye",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Y%C4%B1lmaz_Erdo%C4%9Fan.jpg/250px-Y%C4%B1lmaz_Erdo%C4%9Fan.jpg",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  },
+  "Ercan Kesal": {
+    "bio": "Türk oyuncu, yazar ve hekim. Bir Zamanlar Anadolu'da'da muhtar rolünü canlandırdı; senarist kimliğiyle de tanınır.",
+    "birth_date": "1959-09-12",
+    "country": "Türkiye",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ercan_Kesal_1310231.JPG",
+    "photo_source": "Wikimedia Commons / Wikipedia"
+  }
+}

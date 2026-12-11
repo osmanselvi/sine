@@ -16,6 +16,7 @@ class ReviewController extends Controller
     public function index(): JsonResponse
     {
         $reviews = Review::with('user', 'film')
+            ->approved()
             ->withCount('likes')
             ->latest()
             ->paginate(20);
@@ -32,18 +33,16 @@ class ReviewController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        if (! $request->filled('user_id') && $request->user()) {
-            $request->merge(['user_id' => $request->user()->id]);
-        }
+        $user = $request->user();
 
         $validated = $request->validate([
-            'user_id' => 'required|exists:users,id',
             'film_id' => 'required|exists:films,id',
             'content' => 'required|string',
             'rating' => 'required|integer|min:1|max:10',
             'contains_spoiler' => 'sometimes|boolean',
         ]);
 
+        $validated['user_id'] = $user->id;
         $validated['contains_spoiler'] = (bool) ($validated['contains_spoiler'] ?? false);
 
         $review = Review::create($validated);
@@ -58,8 +57,14 @@ class ReviewController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Review $review): JsonResponse
+    public function show(Request $request, Review $review): JsonResponse
     {
+        if ($review->status !== 'approved') {
+            $user = $request->user('sanctum') ?? $request->user();
+            $canPreview = $user && ($user->canApproveContent() || $review->user_id === $user->id);
+            abort_unless($canPreview, 404);
+        }
+
         $review->loadCount('likes');
 
         return response()->json([

@@ -15,11 +15,26 @@ class FilmController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = Film::query()
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
+            ->with('latestAward')
+            ->withAvg(['reviews' => fn ($q) => $q->where('status', 'approved')], 'rating')
+            ->withCount(['reviews' => fn ($q) => $q->where('status', 'approved'), 'awards'])
             ->where(function ($q) {
                 $q->where('status', 'approved')->orWhereNull('status');
             });
+
+        if ($request->filled('awarded')) {
+            $query->whereHas('awards');
+        }
+
+        if ($request->filled('festival')) {
+            $festival = $request->string('festival')->trim()->toString();
+            $query->whereHas('awards', fn ($q) => $q->where('festival_name', $festival));
+        }
+
+        if ($request->filled('award_result')) {
+            $result = $request->string('award_result')->trim()->toString();
+            $query->whereHas('awards', fn ($q) => $q->where('result', $result));
+        }
 
         if ($request->filled('search')) {
             $search = $request->string('search')->trim()->toString();
@@ -56,9 +71,7 @@ class FilmController extends Controller
 
         if ($request->filled('decade')) {
             $decade = $request->integer('decade');
-            if ($decade === 1950) {
-                $query->whereBetween('year', [1920, 1969]);
-            } elseif ($decade >= 1970 && $decade <= 2030) {
+            if ($decade >= 1900 && $decade <= 2020 && $decade % 10 === 0) {
                 $query->whereBetween('year', [$decade, $decade + 9]);
             }
         }
@@ -70,10 +83,11 @@ class FilmController extends Controller
 
         $sort = $request->string('sort', 'latest')->toString();
         match ($sort) {
-            'rating_desc' => $query->orderByDesc('reviews_avg_rating')->orderByDesc('reviews_count'),
+            'rating_desc' => $query->orderByDesc('weighted_rating')->orderByDesc('reviews_count'),
             'year_desc' => $query->orderByDesc('year')->orderBy('title'),
             'year_asc' => $query->orderBy('year')->orderBy('title'),
-            'reviews_desc' => $query->orderByDesc('reviews_count')->orderByDesc('reviews_avg_rating'),
+            'reviews_desc' => $query->orderByDesc('reviews_count')->orderByDesc('weighted_rating'),
+            'awards_desc' => $query->orderByDesc('awards_count')->orderByDesc('year'),
             'title_asc' => $query->orderBy('title'),
             default => $query->latest(),
         };
@@ -134,9 +148,21 @@ class FilmController extends Controller
             abort_unless($canView, 404);
         }
 
+        $critic = $film->criticRating();
+        $audience = $film->audienceRating();
+
         return response()->json([
             'success' => true,
-            'data' => $film,
+            'data' => array_merge($film->toArray(), [
+                'critic_rating' => $critic['average'],
+                'critic_count' => $critic['count'],
+                'audience_rating' => $audience['average'],
+                'audience_count' => $audience['count'],
+                'critic_weighted_rating' => $film->criticWeightedRating(),
+                'audience_weighted_rating' => $film->audienceWeightedRating(),
+                'weighted_rating' => $film->weightedRating(),
+                'stills' => $film->stills,
+            ]),
             'message' => 'Film detayları',
         ]);
     }

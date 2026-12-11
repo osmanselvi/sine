@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\Film;
+use Carbon\CarbonInterface;
 use Exception;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
@@ -37,12 +39,7 @@ class FilmService
      */
     public function getPopularMovies(int $page = 1): array
     {
-        $response = Http::get(
-            $this->getUrl('/movie/popular'),
-            ['page' => $page, 'language' => 'en-US']
-        );
-
-        return $this->handleResponse($response);
+        return $this->cachedGet('popular:p'.$page, now()->addHour(), '/movie/popular', ['page' => $page, 'language' => 'en-US']);
     }
 
     /**
@@ -50,12 +47,7 @@ class FilmService
      */
     public function getMovieDetails(int $movieId, string $language = 'en-US'): array
     {
-        $response = Http::get(
-            $this->getUrl("/movie/{$movieId}"),
-            ['language' => $language]
-        );
-
-        return $this->handleResponse($response);
+        return $this->cachedGet("details:{$movieId}:{$language}", now()->addDay(), "/movie/{$movieId}", ['language' => $language]);
     }
 
     /**
@@ -63,16 +55,11 @@ class FilmService
      */
     public function searchMovies(string $query, string $language = 'en-US', int $page = 1): array
     {
-        $response = Http::get(
-            $this->getUrl('/search/movie'),
-            [
-                'query' => $query,
-                'language' => $language,
-                'page' => $page,
-            ]
-        );
-
-        return $this->handleResponse($response);
+        return $this->cachedGet('search:'.md5($query.'|'.$language.'|'.$page), now()->addHour(), '/search/movie', [
+            'query' => $query,
+            'language' => $language,
+            'page' => $page,
+        ]);
     }
 
     /**
@@ -80,12 +67,7 @@ class FilmService
      */
     public function getMovieTrailers(int $movieId): array
     {
-        $response = Http::get(
-            $this->getUrl("/movie/{$movieId}/videos"),
-            ['language' => 'en-US']
-        );
-
-        return $this->handleResponse($response);
+        return $this->cachedGet("videos:{$movieId}", now()->addDay(), "/movie/{$movieId}/videos", ['language' => 'en-US']);
     }
 
     /**
@@ -93,12 +75,7 @@ class FilmService
      */
     public function getMovieImages(int $movieId): array
     {
-        $response = Http::get(
-            $this->getUrl("/movie/{$movieId}/images"),
-            ['language' => 'en-US']
-        );
-
-        return $this->handleResponse($response);
+        return $this->cachedGet("images:{$movieId}", now()->addDay(), "/movie/{$movieId}/images", ['language' => 'en-US']);
     }
 
     /**
@@ -106,12 +83,7 @@ class FilmService
      */
     public function getGenres(): array
     {
-        $response = Http::get(
-            $this->getUrl('/genre/movie/list'),
-            ['language' => 'en-US']
-        );
-
-        return $this->handleResponse($response);
+        return $this->cachedGet('genres', now()->addDay(), '/genre/movie/list', ['language' => 'en-US']);
     }
 
     /**
@@ -190,6 +162,31 @@ class FilmService
         }
 
         return null;
+    }
+
+
+    /**
+     * TMDB GET isteğini önbellekler (detay 24s, liste/arama 1s); hata durumunda boş dizi benzeri güvenli sonuç döner.
+     *
+     * @param  array<string, mixed>  $params
+     * @return array<string, mixed>
+     */
+    private function cachedGet(string $cacheKey, CarbonInterface $ttl, string $endpoint, array $params): array
+    {
+        if (! filled($this->apiKey)) {
+            return [];
+        }
+
+        return Cache::remember('tmdb:'.$cacheKey, $ttl, function () use ($endpoint, $params) {
+            try {
+                $response = Http::timeout(10)->retry(2, 500)->acceptJson()
+                    ->get($this->getUrl($endpoint), $params);
+
+                return $response->successful() ? $this->handleResponse($response) : [];
+            } catch (\Throwable) {
+                return [];
+            }
+        });
     }
 
     /**

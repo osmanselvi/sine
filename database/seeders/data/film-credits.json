@@ -1,0 +1,294 @@
+{
+  "the-wild-pear-tree": {
+    "writer": "Nuri Bilge Ceylan, Ebru Ceylan",
+    "cinematographer": "Gökhan Tiryaki",
+    "cast": [
+      {"name": "Doğu Demirkol", "character": "Sinan"},
+      {"name": "Murat Cemcir", "character": "İdris"},
+      {"name": "Bennu Yıldırımlar", "character": "Hatice"},
+      {"name": "Hazar Ergüçlü", "character": "Asuman"},
+      {"name": "Serkan Keskin", "character": "Ramis"}
+    ]
+  },
+  "about-dry-grasses": {
+    "writer": "Nuri Bilge Ceylan, Ebru Ceylan, Akın Aksu",
+    "cinematographer": "Gökhan Tiryaki",
+    "cast": [
+      {"name": "Deniz Celiloğlu", "character": "Resim Öğretmeni Samet"},
+      {"name": "Merve Dizdar", "character": "Nuray"},
+      {"name": "Musab Ekici", "character": "Kenan"},
+      {"name": "Ece Bağcı", "character": "Evra"}
+    ]
+  },
+  "once-upon-a-time-in-hollywood": {
+    "writer": "Quentin Tarantino",
+    "cinematographer": "Sharon Glazerman",
+    "composer": "Çeşitli Sanatçılar",
+    "cast": [
+      {"name": "Leonardo DiCaprio", "character": "Rick Dalton"},
+      {"name": "Brad Pitt", "character": "Cliff Booth"},
+      {"name": "Margot Robbie", "character": "Sharon Tate"},
+      {"name": "Emile Hirsch", "character": "Jay Sebring"},
+      {"name": "Margaret Qualley", "character": "Pussycat"}
+    ]
+  },
+  "memories-of-murder": {
+    "writer": "Bong Joon-ho, Shim Sung-bo",
+    "cinematographer": "Kim Hyung-ku",
+    "composer": "Taro Iwashiro",
+    "cast": [
+      {"name": "Song Kang-ho", "character": "Dedektif Park Doo-man"},
+      {"name": "Kim Sang-kyung", "character": "Dedektif Seo Tae-yoon"},
+      {"name": "Kim Roi-ha", "character": "Dedektif Cho Yong-gu"},
+      {"name": "Byun Hee-bong", "character": "Çavuş Koo Hee-bong"}
+    ]
+  },
+  "killers-of-the-flower-moon": {
+    "writer": "Eric Roth, Martin Scorsese",
+    "cinematographer": "Rodrigo Prieto",
+    "composer": "Robbie Robertson",
+    "cast": [
+      {"name": "Leonardo DiCaprio", "character": "Ernest Burkhart"},
+      {"name": "Robert De Niro", "character": "William Hale"},
+      {"name": "Lily Gladstone", "character": "Mollie Kyle"},
+      {"name": "Jesse Plemons", "character": "Tom White"},
+      {"name": "Tantoo Cardinal", "character": "Lizzie Q"}
+    ]
+  },
+  "arrival": {
+    "writer": "Eric Heisserer",
+    "cinematographer": "Bradford Young",
+    "composer": "Jóhann Jóhannsson",
+    "cast": [
+      {"name": "Amy Adams", "character": "Dr. Louise Banks"},
+      {"name": "Jeremy Renner", "character": "Ian Donnelly"},
+      {"name": "Forest Whitaker", "character": "Albay Weber"},
+      {"name": "Michael Stuhlbarg", "character": "Ajan Halpern"},
+      {"name": "Mark O'Brien", "character": "Yüzbaşı Marks"}
+    ]
+  },
+  "the-handmaiden": {
+    "writer": "Park Chan-wook, Jeong Seo-kyeong",
+    "cinematographer": "Chung Chung-hoon",
+    "composer": "Cho Young-wuk",
+    "cast": [
+      {"name": "Kim Min-he", "character": "Leydi Hideko"},
+      {"name": "Kim Tae-ri", "character": "Sook-hee"},
+      {"name": "Ha Jung-woo", "character": "Kont Fujiwara"},
+      {"name": "Cho Jin-woong", "character": "Kouzuki Amca"},
+      {"name": "Kim Hae-sook", "character": "Sasaki"}
+    ]
+  },
+  "incendies": {
+    "writer": "Denis Villeneuve, Valérie Beaugrand-Champagne",
+    "cinematographer": "André Turpin",
+    "composer": "Grégoire Hetzel",
+    "cast": [
+      {"name": "Lubna Azabal", "character": "Nawal Marwan"},
+      {"name": "Mélissa Désormeaux-Poulin", "character": "Jeanne Marwan"},
+      {"name": "Maxim Gaudette", "character": "Simon Marwan"},
+      {"name": "Rémy Girard", "character": "Noter Jean Lebel"}
+    ]
+  },
+  "oldboy": {
+    "writer": "Park Chan-wook, Lim Joon-hyung",
+    "cinematographer": "Chung Chung-hoon",
+    "composer": "Cho Young-wuk",
+    "cast": [
+      {"name": "Choi Min-sik", "character": "Oh Dae-su"},
+      {"name": "Yoo Ji-tae", "character": "Lee Woo-jin"},
+      {"name": "Kang Hye-jung", "character": "Mi-do"},
+      {"name": "Kim Byeong-ok", "character": "Bay Han"}
+    ]
+  },
+  "the-dark-knight": {
+    "writer": "Jonathan Nolan, Christopher Nolan",
+    "cinematographer": "Wally Pfister",
+    "composer": "Hans Zimmer, James Newton Howard",
+    "cast": [
+      {"name": "Christian Bale", "character": "Bruce Wayne / Batman"},
+      {"name": "Heath Ledger", "character": "Joker"},
+      {"name": "Aaron Eckhart", "character": "Harvey Dent"},
+      {"name": "Michael Caine", "character": "Alfred Pennyworth"},
+      {"name": "Maggie Gyllenhaal", "character": "Rachel Dawes"}
+    ]
+  },
+  "we-need-to-talk-about-kevin": {
+    "writer": "Lynne Ramsay, Rory Stewart Kinnear",
+    "cinematographer": "Seamus McGarvey",
+    "composer": "Jonny Greenwood",
+    "cast": [
+      {"name": "Tilda Swinton", "character": "Eva Khatchadourian"},
+      {"name": "John C. Reilly", "character": "Franklin Plaskett"},
+      {"name": "Ezra Miller", "character": "Kevin Khatchadourian"}
+    ]
+  },
+  "the-departed": {
+    "writer": "William Monahan",
+    "cinematographer": "Michael Ballhaus",
+    "composer": "Howard Shore",
+    "cast": [
+      {"name": "Leonardo DiCaprio", "character": "Billy Costigan"},
+      {"name": "Matt Damon", "character": "Colin Sullivan"},
+      {"name": "Jack Nicholson", "character": "Frank Costello"},
+      {"name": "Mark Wahlberg", "character": "Çavuş Dignam"},
+      {"name": "Martin Sheen", "character": "Yüzbaşı Queenan"}
+    ]
+  },
+  "mommy": {
+    "writer": "Xavier Dolan",
+    "cinematographer": "André Turpin",
+    "composer": "Çeşitli Sanatçılar",
+    "cast": [
+      {"name": "Anne Dorval", "character": "Diane Després"},
+      {"name": "Suzanne Clément", "character": "Kyla"},
+      {"name": "Antoine Olivier Pilon", "character": "Steve Després"},
+      {"name": "Patrick Huard", "character": "Paul Béliveau"}
+    ]
+  },
+  "the-great-beauty": {
+    "writer": "Paolo Sorrentino, Umberto Contarello",
+    "cinematographer": "Luca Bigazzi",
+    "composer": "Lele Marchitelli",
+    "cast": [
+      {"name": "Toni Servillo", "character": "Jep Gambardella"},
+      {"name": "Carlo Verdone", "character": "Romano"},
+      {"name": "Sabrina Ferilli", "character": "Ramona"}
+    ]
+  },
+  "perfect-days": {
+    "writer": "Wim Wenders, Takuma Takasaki",
+    "cinematographer": "Franz Lustig",
+    "composer": "Çeşitli Sanatçılar",
+    "cast": [
+      {"name": "Koji Yakuşo", "character": "Hirayama"},
+      {"name": "Arisa Nakano", "character": "Niko"},
+      {"name": "Aoi Yamada", "character": "Aya"}
+    ]
+  },
+  "the-prestige": {
+    "writer": "Jonathan Nolan, Christopher Nolan",
+    "cinematographer": "Wally Pfister",
+    "composer": "David Julyan",
+    "cast": [
+      {"name": "Hugh Jackman", "character": "Robert Angier"},
+      {"name": "Christian Bale", "character": "Alfred Borden"},
+      {"name": "Michael Caine", "character": "Cutter"},
+      {"name": "Piper Perabo", "character": "Julia McCullough"},
+      {"name": "Rebecca Hall", "character": "Sarah Borden"}
+    ]
+  },
+  "spirited-away": {
+    "writer": "Hayao Miyazaki",
+    "cinematographer": "Atsushi Okui",
+    "composer": "Joe Hisaishi",
+    "cast": [
+      {"name": "Rumi Hiiragi", "character": "Chihiro"},
+      {"name": "Miyu İrino", "character": "Haku"},
+      {"name": "Mari Natsuki", "character": "Yubaba"},
+      {"name": "Takaşi Naito", "character": "Akio"},
+      {"name": "Yasuko Savaguçi", "character": "Yūko"}
+    ]
+  },
+  "goodfellas": {
+    "writer": "Nicholas Pileggi, Martin Scorsese",
+    "cinematographer": "Michael Ballhaus",
+    "composer": "Çeşitli Sanatçılar",
+    "cast": [
+      {"name": "Robert De Niro", "character": "James Conway"},
+      {"name": "Ray Liotta", "character": "Henry Hill"},
+      {"name": "Joe Pesci", "character": "Tommy DeVito"},
+      {"name": "Lorraine Bracco", "character": "Karen Hill"},
+      {"name": "Paul Sorvino", "character": "Paul Cicero"}
+    ]
+  },
+  "inglourious-basterds": {
+    "writer": "Quentin Tarantino",
+    "cinematographer": "Robert Richardson",
+    "composer": "Ennio Morricone",
+    "cast": [
+      {"name": "Brad Pitt", "character": "Teğmen Aldo Raine"},
+      {"name": "Mélanie Laurent", "character": "Shosanna Dreyfus"},
+      {"name": "Christoph Waltz", "character": "Albay Hans Landa"},
+      {"name": "Eli Roth", "character": "Çavuş Donny Donowitz"},
+      {"name": "Michael Fassbender", "character": "Teğmen Archie Hicox"}
+    ]
+  },
+  "green-book": {
+    "writer": "Nick Vallelonga, Brian Hayes Currie, Peter Farrelly",
+    "cinematographer": "Sean Porter",
+    "composer": "Kris Bowers",
+    "cast": [
+      {"name": "Viggo Mortensen", "character": "Tony Lip"},
+      {"name": "Mahershala Ali", "character": "Don Shirley"},
+      {"name": "Linda Cardellini", "character": "Dolores"},
+      {"name": "Sebastian Maniscalco", "character": "Johnny Venere"},
+      {"name": "Dimiter D. Marinov", "character": "Oleg"}
+    ]
+  },
+  "django-unchained": {
+    "writer": "Quentin Tarantino",
+    "cinematographer": "Robert Richardson",
+    "composer": "Ennio Morricone",
+    "cast": [
+      {"name": "Jamie Foxx", "character": "Django"},
+      {"name": "Christoph Waltz", "character": "Dr. King Schultz"},
+      {"name": "Leonardo DiCaprio", "character": "Calvin Candie"},
+      {"name": "Kerry Washington", "character": "Broomhilda"},
+      {"name": "Samuel L. Jackson", "character": "Stephen"}
+    ]
+  },
+  "shutter-island": {
+    "writer": "Laeta Kalogridis",
+    "cinematographer": "Robert Richardson",
+    "composer": "Robbie Robertson",
+    "cast": [
+      {"name": "Leonardo DiCaprio", "character": "Teddy Daniels"},
+      {"name": "Mark Ruffalo", "character": "Chuck Aule"},
+      {"name": "Ben Kingsley", "character": "Dr. Cawley"},
+      {"name": "Max von Sydow", "character": "Dr. Naehring"},
+      {"name": "Michelle Williams", "character": "Dolores Chanal"}
+    ]
+  },
+  "blade-runner-2049": {
+    "cast": [
+      {"name": "Dave Bautista", "character": "Sapper Morton"},
+      {"name": "Robin Wright", "character": "Teğmen Joshi"}
+    ]
+  },
+  "dune-part-two": {
+    "cast": [
+      {"name": "Josh Brolin", "character": "Gurney Halleck"}
+    ]
+  },
+  "inception": {
+    "cast": [
+      {"name": "Ken Vatanabe", "character": "Saito"}
+    ]
+  },
+  "interstellar": {
+    "cast": [
+      {"name": "Casey Affleck", "character": "Tom Cooper"}
+    ]
+  },
+  "oppenheimer": {
+    "cast": [
+      {"name": "Florence Pugh", "character": "Jean Tatlock"}
+    ]
+  },
+  "pulp-fiction": {
+    "cast": [
+      {"name": "Ving Rhames", "character": "Marsellus Wallace"}
+    ]
+  },
+  "taxi-driver": {
+    "cast": [
+      {"name": "Peter Boyle", "character": "Wizard"}
+    ]
+  },
+  "winter-sleep": {
+    "cast": [
+      {"name": "Serhat Kılıç", "character": "Hamdi"}
+    ]
+  }
+}

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Comment extends Model
 {
     protected $fillable = [
-        'content', 'language', 'translations', 'user_id', 'review_id', 'parent_id',
+        'content', 'language', 'translations', 'user_id', 'review_id', 'article_id', 'interview_id', 'parent_id',
     ];
 
     protected function casts(): array
@@ -34,6 +34,22 @@ class Comment extends Model
     public function review(): BelongsTo
     {
         return $this->belongsTo(Review::class);
+    }
+
+    /**
+     * Get the article the comment is for.
+     */
+    public function article(): BelongsTo
+    {
+        return $this->belongsTo(Article::class);
+    }
+
+    /**
+     * Get the interview the comment is for.
+     */
+    public function interview(): BelongsTo
+    {
+        return $this->belongsTo(Interview::class);
     }
 
     /**

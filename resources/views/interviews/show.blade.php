@@ -68,6 +68,36 @@
                 </p>
             @endif
 
+            @php $videoEmbed = \App\Support\VideoEmbed::resolve($interview->video_url); @endphp
+            @if($videoEmbed)
+                <section class="space-y-3" aria-label="Video söyleşi">
+                    <h2 class="text-base font-bold text-white">🎬 Video Söyleşi</h2>
+                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-gray-800">
+                        <iframe
+                            src="{{ $videoEmbed['embed_url'] }}"
+                            title="{{ $interview->title }} videosu"
+                            class="w-full h-full"
+                            allow="autoplay; fullscreen; picture-in-picture; accelerometer; clipboard-write; encrypted-media; gyroscope"
+                            allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            loading="lazy"
+                        ></iframe>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button
+                            type="button"
+                            onclick="openVideoLightbox('{{ $videoEmbed['embed_url'] }}', {{ Js::from($interview->title . ' — Video Söyleşi') }})"
+                            class="btn btn-sm btn-primary text-xs"
+                        >Sinema Modunda İzle</button>
+                        <a href="{{ $videoEmbed['watch_url'] }}" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400 hover:text-primary">Videoyu {{ $videoEmbed['provider'] === 'vimeo' ? 'Vimeo' : 'YouTube' }} üzerinde aç ↗</a>
+                    </div>
+                </section>
+            @elseif(filled($interview->video_url))
+                <p class="text-sm text-gray-300 bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-3">
+                    Video: <a href="{{ $interview->video_url }}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline break-all">Videoyu yeni sekmede aç ↗</a>
+                </p>
+            @endif
+
             <!-- Structured Editorial Q&A Blocks -->
             <div class="space-y-5">
                 @foreach($interview->formattedBlocks() as $block)
@@ -96,7 +126,155 @@
                     @endif
                 @endforeach
             </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-gray-800">
+                @auth
+                    <button
+                        type="button"
+                        onclick="toggleInterviewLike('{{ $interview->slug }}', this)"
+                        aria-pressed="{{ $isLiked ? 'true' : 'false' }}"
+                        data-liked="{{ $isLiked ? '1' : '0' }}"
+                        class="btn btn-sm {{ $isLiked ? 'bg-danger/20 text-danger border border-danger/40' : 'btn-outline' }}"
+                    >
+                        ♥ <span class="likes-count">{{ $likesCount }}</span> Beğeni
+                    </button>
+                    <button
+                        type="button"
+                        onclick="toggleInterviewBookmark('{{ $interview->slug }}', this)"
+                        aria-pressed="{{ $isBookmarked ? 'true' : 'false' }}"
+                        data-bookmarked="{{ $isBookmarked ? '1' : '0' }}"
+                        class="btn btn-sm {{ $isBookmarked ? 'bg-secondary/20 text-secondary border border-secondary/40' : 'btn-outline' }}"
+                    >
+                        {{ $isBookmarked ? '🔖 Kaydedildi' : '🔖 Kaydet' }}
+                    </button>
+                @else
+                    <button type="button" onclick="showLoginModal()" class="btn btn-sm btn-outline">♥ {{ $likesCount }} Beğeni</button>
+                    <button type="button" onclick="showLoginModal()" class="btn btn-sm btn-outline">🔖 Kaydet</button>
+                @endauth
+                <a href="#comments" class="btn btn-sm btn-outline">💬 {{ $comments->count() }} Yorum</a>
+            </div>
         </article>
+
+        <section id="comments" class="bg-card border border-gray-800 rounded-2xl p-6 md:p-8 space-y-6">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+                <h2 class="text-lg font-bold text-white">💬 Okuyucu Yorumları ({{ $comments->count() }})</h2>
+                <span class="text-xs text-gray-400">Söyleşiye dair görüşlerinizi paylaşın.</span>
+            </div>
+
+            <div class="space-y-4">
+                @forelse($comments as $comment)
+                    @include('partials.comment', ['comment' => $comment, 'targetType' => 'interview', 'targetId' => $interview->id])
+                @empty
+                    <p class="text-sm text-gray-400">Bu röportaja henüz yorum yapılmamış. İlk yorumu siz yazın.</p>
+                @endforelse
+            </div>
+
+            @auth
+                <form onsubmit="submitInterviewComment(event, {{ $interview->id }}, 0)" class="space-y-3 border-t border-gray-800 pt-5">
+                    <label for="interviewCommentContent" class="block text-sm font-semibold text-white">Yorumunuz</label>
+                    <textarea id="interviewCommentContent" rows="3" required maxlength="2000" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white text-sm" placeholder="Söyleşiye dair düşüncelerinizi paylaşın..."></textarea>
+                    <button type="submit" class="btn btn-primary text-sm">Yorum Gönder</button>
+                </form>
+            @else
+                <div class="border-t border-gray-800 pt-5">
+                    <button type="button" onclick="showLoginModal()" class="btn btn-primary text-sm">Yorum yapmak için giriş yapın</button>
+                </div>
+            @endauth
+        </section>
     </main>
 </div>
+
+@push('scripts')
+<script>
+function interactionHeaders() {
+    const headers = {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+    };
+    const token = localStorage.getItem('authToken');
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+    return headers;
+}
+
+async function toggleInterviewLike(slug, button) {
+    if (button.dataset.busy === '1') return;
+    button.dataset.busy = '1';
+    try {
+        const response = await fetch(`/api/interviews/${encodeURIComponent(slug)}/like`, {
+            method: 'POST',
+            headers: interactionHeaders(),
+        });
+        if (response.status === 401) {
+            showLoginModal();
+            return;
+        }
+        const data = await response.json();
+        if (response.ok && data.success) {
+            button.dataset.liked = data.liked ? '1' : '0';
+            button.setAttribute('aria-pressed', data.liked ? 'true' : 'false');
+            const count = button.querySelector('.likes-count');
+            if (count) count.textContent = data.likes_count;
+        }
+    } finally {
+        button.dataset.busy = '0';
+    }
+}
+
+async function toggleInterviewBookmark(slug, button) {
+    if (button.dataset.busy === '1') return;
+    button.dataset.busy = '1';
+    try {
+        const response = await fetch(`/api/interviews/${encodeURIComponent(slug)}/bookmark`, {
+            method: 'POST',
+            headers: interactionHeaders(),
+        });
+        if (response.status === 401) {
+            showLoginModal();
+            return;
+        }
+        const data = await response.json();
+        if (response.ok && data.success) {
+            button.dataset.bookmarked = data.bookmarked ? '1' : '0';
+            button.setAttribute('aria-pressed', data.bookmarked ? 'true' : 'false');
+            button.textContent = data.bookmarked ? '🔖 Kaydedildi' : '🔖 Kaydet';
+        }
+    } finally {
+        button.dataset.busy = '0';
+    }
+}
+
+async function submitInterviewComment(event, interviewId, parentId) {
+    event.preventDefault();
+    const form = event.target;
+    const textarea = form.querySelector('textarea');
+    const content = textarea ? textarea.value.trim() : '';
+    if (!content) return;
+
+    const response = await fetch('/api/comments', {
+        method: 'POST',
+        headers: interactionHeaders(),
+        body: JSON.stringify({
+            interview_id: interviewId,
+            parent_id: parentId,
+            content,
+        }),
+    });
+
+    if (response.status === 401) {
+        showLoginModal();
+        return;
+    }
+
+    if (response.ok) {
+        window.location.reload();
+        return;
+    }
+
+    const data = await response.json().catch(() => ({}));
+    alert(data.message || 'Yorum gönderilemedi.');
+}
+</script>
+@endpush
 @endsection

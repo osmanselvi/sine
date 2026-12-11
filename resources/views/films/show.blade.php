@@ -92,6 +92,21 @@
 
         <!-- Film Hero Section -->
         <section class="bg-card border border-gray-800 rounded-2xl p-6 md:p-8 shadow-xl">
+
+            @if($film->backdrop_url)
+                <div class="relative overflow-hidden rounded-2xl mb-8 border border-gray-800">
+                    <img
+                        src="{{ $film->backdrop_url }}"
+                        alt="{{ $film->title }} sahne görseli"
+                        class="w-full h-56 md:h-80 object-cover"
+                        loading="eager"
+                        fetchpriority="high"
+                        onerror="this.parentElement.style.display='none'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent pointer-events-none"></div>
+                    <span class="absolute bottom-3 left-4 text-[11px] font-semibold text-white/90 bg-black/50 px-2.5 py-1 rounded-full">🎞️ Sahne Görseli</span>
+                </div>
+            @endif
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 
                 <!-- Poster & Actions -->
@@ -203,6 +218,32 @@
                                     </span>
                                 @endif
                             @endif
+                        </div>
+
+                        <!-- Küratör / İzleyici Puan Kartları -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
+                            <div class="bg-gray-900/70 border border-primary/40 rounded-xl px-4 py-3">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-primary">Küratör / Sinefil Puanı</p>
+                                @if(($criticRating['count'] ?? 0) > 0)
+                                    <p class="text-xl font-bold text-white mt-1">★ {{ number_format($criticRating['average'], 1) }} <span class="text-sm text-gray-400 font-normal">/ 10 • {{ $criticRating['count'] }} oy</span></p>
+                                    @if($criticWeightedRating)
+                                        <p class="text-xs text-emerald-300 mt-0.5">Ağırlıklı: {{ number_format($criticWeightedRating, 2) }}</p>
+                                    @endif
+                                @else
+                                    <p class="text-sm text-gray-400 mt-1">Henüz puan yok</p>
+                                @endif
+                            </div>
+                            <div class="bg-gray-900/70 border border-gray-700 rounded-xl px-4 py-3">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-300">Genel İzleyici Puanı</p>
+                                @if(($audienceRating['count'] ?? 0) > 0)
+                                    <p class="text-xl font-bold text-white mt-1">★ {{ number_format($audienceRating['average'], 1) }} <span class="text-sm text-gray-400 font-normal">/ 10 • {{ $audienceRating['count'] }} oy</span></p>
+                                    @if($audienceWeightedRating)
+                                        <p class="text-xs text-emerald-300 mt-0.5">Ağırlıklı: {{ number_format($audienceWeightedRating, 2) }}</p>
+                                    @endif
+                                @else
+                                    <p class="text-sm text-gray-400 mt-1">Henüz puan yok</p>
+                                @endif
+                            </div>
                         </div>
 
                         <h1 id="filmMainTitle" class="text-2xl sm:text-4xl font-bold text-white tracking-tight">{{ $film->title }}</h1>
@@ -384,32 +425,59 @@
                         </div>
                     </div>
 
-                    <!-- Rating Distribution Histogram -->
+                    <!-- Rating Distribution Histogram (yarım yıldız: 1 puan = 0,5 yıldız) -->
                     @if($film->reviews->isNotEmpty())
-                        <div class="pt-4 border-t border-gray-800">
-                            <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Puan Dağılımı (1 - 10)</h3>
-                            <div class="grid grid-cols-10 gap-1.5 items-end h-20 bg-gray-900/50 p-3 rounded-xl border border-gray-800">
-                                @foreach(range(1, 10) as $score)
+                        <div class="pt-4 border-t border-gray-800 overflow-x-auto">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Puan Dağılımı (0,5 – 5,0 Yıldız) • Toplam {{ $totalReviews ?? $film->reviews->count() }} oy • Ortalama ★ {{ number_format($avgRating, 1) }} / 10</h3>
+                            <div class="space-y-1.5 min-w-[280px]">
+                                @foreach(range(10, 1) as $score)
                                     @php
-                                        $bar = $ratingHistogram[$score] ?? ['count' => 0, 'percentage' => 0];
+                                        $bar = $ratingHistogram[$score] ?? ['count' => 0, 'percentage' => 0, 'label' => number_format($score / 2, 1, ',', ''), 'stars' => $score / 2];
                                     @endphp
-                                    <div class="flex flex-col items-center gap-1 h-full justify-end" title="{{ $score }} Puan: {{ $bar['count'] }} oy (%{{ $bar['percentage'] }})">
-                                        <div class="w-full bg-gray-800 rounded-t overflow-hidden flex items-end h-12">
-                                            <div
-                                                class="w-full bg-secondary transition-all"
-                                                style="height: {{ max($bar['percentage'], $bar['count'] > 0 ? 15 : 4) }}%"
-                                            ></div>
-                                        </div>
-                                        <span class="text-[10px] text-gray-400 font-mono">{{ $score }}</span>
+                                    <div class="flex items-center gap-2 text-xs" role="img" aria-label="{{ $bar['label'] }} yıldız: {{ $bar['count'] }} oy">
+                                        <span class="w-14 shrink-0 text-gray-300 font-mono">{{ $bar['label'] }} ★</span>
+                                        <span class="flex-1 h-3 bg-gray-800 rounded overflow-hidden">
+                                            <span class="block h-full bg-secondary transition-all" style="width: {{ $bar['percentage'] }}%"></span>
+                                        </span>
+                                        <span class="w-16 shrink-0 text-right text-gray-400">{{ $bar['count'] }} oy</span>
                                     </div>
                                 @endforeach
                             </div>
+                            <p class="text-[11px] text-gray-500 mt-2">Puanlama: 1 puan = 0,5 yıldız, 10 puan = 5,0 yıldız.</p>
                         </div>
                     @endif
                 </div>
 
             </div>
         </section>
+
+        <!-- Film Stills Gallery -->
+        @if($film->stills->isNotEmpty())
+            <section class="bg-card border border-gray-800 rounded-2xl p-6 space-y-4" aria-label="Film kareleri">
+                <h2 class="text-lg font-bold text-white">🎞️ Film Kareleri ({{ $film->stills->count() }})</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                    @foreach($film->stills as $still)
+                        <button
+                            type="button"
+                            onclick="openImageLightbox(FILM_STILLS, {{ $loop->index }})"
+                            class="group relative rounded-xl overflow-hidden bg-gray-900 border border-gray-800 hover:border-primary/60 transition-colors text-left"
+                            aria-label="{{ $still->caption ?: $film->title . ' sahne görseli ' . ($loop->index + 1) }}"
+                        >
+                            <img
+                                src="{{ $still->image_url }}"
+                                alt="{{ e($still->caption ?: $film->title . ' sahne görseli') }}"
+                                class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy"
+                                onerror="this.closest('button').style.display='none'"
+                            >
+                            @if($still->caption)
+                                <span class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent text-[11px] text-gray-100 px-2.5 pt-6 pb-2">{{ e($still->caption) }}</span>
+                            @endif
+                        </button>
+                    @endforeach
+                </div>
+            </section>
+        @endif
 
         <!-- Director & Cast Interviews for this Film -->
         <section class="bg-card border border-gray-800 rounded-2xl p-6 space-y-4">
@@ -796,6 +864,7 @@ function closeTrailerLightbox() {
 }
 window.openTrailerLightbox = openTrailerLightbox;
 window.closeTrailerLightbox = closeTrailerLightbox;
+const FILM_STILLS = @json($film->stills->map(fn ($s) => ['url' => $s->image_url, 'caption' => $s->caption])->values());
 const FILM_TRANSLATIONS = {!! json_encode($film->translations ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!};
 const FILM_DEFAULT_TITLE = {!! json_encode($film->title, JSON_UNESCAPED_UNICODE) !!};
 const FILM_DEFAULT_DESC = {!! json_encode($film->description ?: 'Bu film için henüz özet bilgisi girilmemiştir.', JSON_UNESCAPED_UNICODE) !!};

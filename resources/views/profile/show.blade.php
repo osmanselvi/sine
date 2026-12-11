@@ -22,7 +22,10 @@
                 <span class="text-gray-600">/</span>
                 <span class="text-sm text-gray-300">Kişisel Sinema Belleği</span>
             </div>
-            <a href="{{ route('home') }}" class="btn btn-sm btn-primary">← Ana Sayfa</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('profile.bookmarks') }}" class="btn btn-sm btn-outline">🔖 Kaydedilenler</a>
+                <a href="{{ route('home') }}" class="btn btn-sm btn-primary">← Ana Sayfa</a>
+            </div>
         </div>
     </header>
 

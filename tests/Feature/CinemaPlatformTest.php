@@ -723,7 +723,7 @@ class CinemaPlatformTest extends TestCase
             'content' => 'Zaman kurgusu kusursuz.',
         ]);
 
-        $this->assertSame('https://www.youtube.com/embed/YoHD9XEInc0?rel=0', $film->embedTrailerUrl());
+        $this->assertSame('https://www.youtube-nocookie.com/embed/YoHD9XEInc0?rel=0', $film->embedTrailerUrl());
         // With 1 vote of 10 and prior mean 8.4 (minVotes 3): (1/4)*10 + (3/4)*8.4 = 2.5 + 6.3 = 8.8
         $this->assertSame(8.8, $film->weightedRating(8.4, 3));
 

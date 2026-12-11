@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Interview extends Model
 {
@@ -49,6 +52,38 @@ class Interview extends Model
     public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    /**
+     * Moderation history for this interview.
+     */
+    public function moderationLogs(): MorphMany
+    {
+        return $this->morphMany(ModerationLog::class, 'moderatable')->latest();
+    }
+
+    /**
+     * Root comments on this interview.
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class)->where('parent_id', 0);
+    }
+
+    /**
+     * Users who liked this interview.
+     */
+    public function likes(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'interview_likes')->withTimestamps();
+    }
+
+    /**
+     * Users who bookmarked this interview.
+     */
+    public function bookmarkedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'interview_bookmarks')->withTimestamps();
     }
 
     public function scopeApproved(Builder $query): Builder

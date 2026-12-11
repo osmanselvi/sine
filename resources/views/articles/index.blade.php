@@ -52,6 +52,16 @@
             @forelse($articles as $article)
                 <article class="bg-card border border-gray-800 hover:border-primary/50 rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all hover:-translate-y-1">
                     <div class="space-y-3">
+                        @if($article->cover_image)
+                            <img
+                                src="{{ $article->cover_image }}"
+                                alt="{{ $article->title }} kapak görseli"
+                                class="w-full h-36 object-cover rounded-xl border border-gray-800"
+                                loading="lazy"
+                                decoding="async"
+                                onerror="this.style.display='none'"
+                            >
+                        @endif
                         <div class="flex items-center justify-between gap-2 text-xs">
                             <span class="bg-primary/20 text-primary font-semibold px-2.5 py-0.5 rounded-full">{{ $article->category }}</span>
                             <span class="text-gray-400">{{ $article->reading_time }} dk okuma</span>

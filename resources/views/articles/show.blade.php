@@ -26,7 +26,13 @@
         </div>
     </header>
 
-    <main class="py-10 max-w-4xl mx-auto px-4 space-y-10">
+    <main class="py-10 max-w-4xl mx-auto px-4 space-y-8">
+        @if(session('status'))
+            <div class="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 px-4 py-3 rounded-xl text-sm font-medium">
+                ✓ {{ session('status') }}
+            </div>
+        @endif
+
         <article class="bg-card border border-gray-800 rounded-2xl p-6 md:p-10 space-y-6 shadow-xl">
             <div class="space-y-3 border-b border-gray-800 pb-6">
                 <div class="flex items-center gap-3 flex-wrap text-xs">
@@ -56,23 +62,175 @@
                 </div>
             </div>
 
+            @if($article->cover_image)
+                <img
+                    src="{{ $article->cover_image }}"
+                    alt="{{ $article->title }} kapak görseli"
+                    class="w-full h-64 md:h-96 object-cover rounded-xl border border-gray-800"
+                    loading="eager"
+                    decoding="async"
+                    onerror="this.style.display='none'"
+                >
+            @endif
+
             @if($article->excerpt)
                 <p class="text-lg text-gray-200 font-medium italic border-l-4 border-primary pl-4 leading-relaxed">
                     {{ $article->excerpt }}
                 </p>
             @endif
 
-            @php
-                $paragraphs = preg_split('/\R{2,}/', trim((string) $article->content)) ?: [];
-            @endphp
-            <div class="text-gray-200 leading-relaxed space-y-5 text-base">
-                @foreach($paragraphs as $idx => $para)
-                    <p class="{{ $idx === 0 ? 'text-lg text-white font-normal leading-relaxed' : 'text-gray-200 leading-relaxed' }}">
-                        {{ trim($para) }}
-                    </p>
-                @endforeach
+            <div class="article-prose text-gray-200 leading-relaxed text-base">
+                {!! $contentHtml !!}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-gray-800">
+                @auth
+                    <button
+                        type="button"
+                        onclick="toggleArticleLike('{{ $article->slug }}', this)"
+                        aria-pressed="{{ $isLiked ? 'true' : 'false' }}"
+                        data-liked="{{ $isLiked ? '1' : '0' }}"
+                        class="btn btn-sm {{ $isLiked ? 'bg-danger/20 text-danger border border-danger/40' : 'btn-outline' }}"
+                    >
+                        ♥ <span class="likes-count">{{ $likesCount }}</span> Beğeni
+                    </button>
+                    <button
+                        type="button"
+                        onclick="toggleArticleBookmark('{{ $article->slug }}', this)"
+                        aria-pressed="{{ $isBookmarked ? 'true' : 'false' }}"
+                        data-bookmarked="{{ $isBookmarked ? '1' : '0' }}"
+                        class="btn btn-sm {{ $isBookmarked ? 'bg-secondary/20 text-secondary border border-secondary/40' : 'btn-outline' }}"
+                    >
+                        {{ $isBookmarked ? '🔖 Kaydedildi' : '🔖 Kaydet' }}
+                    </button>
+                @else
+                    <button type="button" onclick="showLoginModal()" class="btn btn-sm btn-outline">♥ {{ $likesCount }} Beğeni</button>
+                    <button type="button" onclick="showLoginModal()" class="btn btn-sm btn-outline">🔖 Kaydet</button>
+                @endauth
+                <a href="#comments" class="btn btn-sm btn-outline">💬 {{ $comments->count() }} Yorum</a>
             </div>
         </article>
+
+        <section id="comments" class="bg-card border border-gray-800 rounded-2xl p-6 md:p-8 space-y-6">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+                <h2 class="text-lg font-bold text-white">💬 Okuyucu Yorumları ({{ $comments->count() }})</h2>
+                <span class="text-xs text-gray-400">Görüşleriniz editoryal tartışmaya katkı sağlar.</span>
+            </div>
+
+            <div class="space-y-4">
+                @forelse($comments as $comment)
+                    @include('partials.comment', ['comment' => $comment, 'targetType' => 'article', 'targetId' => $article->id])
+                @empty
+                    <p class="text-sm text-gray-400">Bu yazıya henüz yorum yapılmamış. İlk yorumu siz yazın.</p>
+                @endforelse
+            </div>
+
+            @auth
+                <form onsubmit="submitArticleComment(event, {{ $article->id }}, 0)" class="space-y-3 border-t border-gray-800 pt-5">
+                    <label for="articleCommentContent" class="block text-sm font-semibold text-white">Yorumunuz</label>
+                    <textarea id="articleCommentContent" rows="3" required maxlength="2000" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-white text-sm" placeholder="Yazıya dair düşüncelerinizi paylaşın..."></textarea>
+                    <button type="submit" class="btn btn-primary text-sm">Yorum Gönder</button>
+                </form>
+            @else
+                <div class="border-t border-gray-800 pt-5">
+                    <button type="button" onclick="showLoginModal()" class="btn btn-primary text-sm">Yorum yapmak için giriş yapın</button>
+                </div>
+            @endauth
+        </section>
     </main>
 </div>
+
+@push('scripts')
+<script>
+function interactionHeaders() {
+    const headers = {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+    };
+    const token = localStorage.getItem('authToken');
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+    return headers;
+}
+
+async function toggleArticleLike(slug, button) {
+    if (button.dataset.busy === '1') return;
+    button.dataset.busy = '1';
+    try {
+        const response = await fetch(`/api/articles/${encodeURIComponent(slug)}/like`, {
+            method: 'POST',
+            headers: interactionHeaders(),
+        });
+        if (response.status === 401) {
+            showLoginModal();
+            return;
+        }
+        const data = await response.json();
+        if (response.ok && data.success) {
+            button.dataset.liked = data.liked ? '1' : '0';
+            button.setAttribute('aria-pressed', data.liked ? 'true' : 'false');
+            const count = button.querySelector('.likes-count');
+            if (count) count.textContent = data.likes_count;
+        }
+    } finally {
+        button.dataset.busy = '0';
+    }
+}
+
+async function toggleArticleBookmark(slug, button) {
+    if (button.dataset.busy === '1') return;
+    button.dataset.busy = '1';
+    try {
+        const response = await fetch(`/api/articles/${encodeURIComponent(slug)}/bookmark`, {
+            method: 'POST',
+            headers: interactionHeaders(),
+        });
+        if (response.status === 401) {
+            showLoginModal();
+            return;
+        }
+        const data = await response.json();
+        if (response.ok && data.success) {
+            button.dataset.bookmarked = data.bookmarked ? '1' : '0';
+            button.setAttribute('aria-pressed', data.bookmarked ? 'true' : 'false');
+            button.textContent = data.bookmarked ? '🔖 Kaydedildi' : '🔖 Kaydet';
+        }
+    } finally {
+        button.dataset.busy = '0';
+    }
+}
+
+async function submitArticleComment(event, articleId, parentId) {
+    event.preventDefault();
+    const form = event.target;
+    const textarea = form.querySelector('textarea');
+    const content = textarea ? textarea.value.trim() : '';
+    if (!content) return;
+
+    const response = await fetch('/api/comments', {
+        method: 'POST',
+        headers: interactionHeaders(),
+        body: JSON.stringify({
+            article_id: articleId,
+            parent_id: parentId,
+            content,
+        }),
+    });
+
+    if (response.status === 401) {
+        showLoginModal();
+        return;
+    }
+
+    if (response.ok) {
+        window.location.reload();
+        return;
+    }
+
+    const data = await response.json().catch(() => ({}));
+    alert(data.message || 'Yorum gönderilemedi.');
+}
+</script>
+@endpush
 @endsection

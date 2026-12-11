@@ -254,8 +254,10 @@
                         '2010' => '2010\'lar',
                         '2000' => '2000\'ler',
                         '1990' => '1990\'lar',
+                        '1980' => '1980\'ler',
                         '1970' => '1970\'ler',
-                        '1950' => '1950–60 Klasikleri',
+                        '1960' => '1960\'lar',
+                        '1950' => '1950\'ler',
                     ] as $decadeCode => $decadeLabel)
                         <button
                             type="button"
@@ -266,6 +268,30 @@
                             {{ $decadeLabel }}
                         </button>
                     @endforeach
+                </div>
+
+                <!-- Awarded & Festival Explorer Bar -->
+                <div class="flex items-center gap-1.5 flex-wrap pb-2 border-b border-gray-800/80">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">Ödüller:</span>
+                    <button
+                        type="button"
+                        data-award-btn="awarded"
+                        onclick="window.setFilmAwardFilter('awarded')"
+                        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-gray-900 text-gray-300 border border-gray-800 hover:border-secondary/60"
+                    >
+                        🏆 Ödüllü &amp; Festival Filmleri
+                    </button>
+                    @foreach(['Cannes Film Festivali', 'Akademi Ödülleri (Oscar)', 'Venedik Film Festivali', 'Berlinale'] as $festivalShortcut)
+                        <button
+                            type="button"
+                            data-award-btn="{{ $festivalShortcut }}"
+                            onclick="window.setFilmAwardFilter('{{ $festivalShortcut }}')"
+                            class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-gray-900 text-gray-300 border border-gray-800 hover:border-secondary/60"
+                        >
+                            {{ $festivalShortcut }}
+                        </button>
+                    @endforeach
+                    <a href="{{ route('festivals.index') }}" class="text-xs text-secondary hover:underline ml-1">Festival arşivi →</a>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" id="popularFilms">
@@ -283,6 +309,30 @@
                     <!-- Eleştiriler JavaScript ile yüklenecek -->
                 </div>
             </div>
+
+            <!-- Awarded & Festival Films -->
+            @if($awardedFilms->isNotEmpty())
+                <section class="bg-card border border-gray-800 rounded-2xl p-6 space-y-4" aria-label="Ödüllü ve festival filmleri">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <h2 class="text-lg font-bold text-white">🏆 Ödüllü &amp; Festival Filmleri</h2>
+                        <a href="{{ route('festivals.index') }}" class="text-xs text-secondary hover:underline font-medium">Tüm festival arşivi →</a>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        @foreach($awardedFilms as $awardedFilm)
+                            <a href="{{ route('films.show', $awardedFilm->slug) }}" class="group bg-gray-800/60 border border-gray-700/60 hover:border-secondary/60 rounded-xl overflow-hidden transition-all">
+                                <div class="aspect-[2/3] bg-gray-900 overflow-hidden relative">
+                                    <img src="{{ $awardedFilm->poster_url ?: 'https://placehold.co/300x450/1e293b/f1f5f9?text=' . urlencode($awardedFilm->title) }}" alt="{{ $awardedFilm->title }} afişi" class="w-full h-full object-cover" loading="lazy">
+                                    <span class="absolute top-2 left-2 bg-secondary/90 text-[10px] font-bold px-1.5 py-0.5 rounded text-white" title="{{ $awardedFilm->latestAward?->festival_name }}">🏆 {{ $awardedFilm->awards_count }}</span>
+                                </div>
+                                <div class="p-3 space-y-1">
+                                    <p class="text-sm font-semibold text-white leading-snug">{{ $awardedFilm->title }}</p>
+                                    <p class="text-[11px] text-gray-400">{{ $awardedFilm->year }} • {{ $awardedFilm->latestAward?->festival_name }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
 
         </div>
     </main>
