@@ -1,102 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-
----
-
 # Cinema Culture — Sinema Kültürü Platformu
 
-Laravel 13 + Tailwind CSS v4 + MySQL üzerinde çalışan, film eleştirileri, makaleler, röportajlar, koleksiyonlar ve festival arşivi barındıran Türkçe bir sinema platformu.
+Film eleştirileri, sinema yazıları, yönetmen/oyuncu röportajları, koleksiyonlar ve festival arşivi barındıran, rol tabanlı moderasyon ve editoryal yayıncılık özellikleriyle çalışan Türkçe bir sinema platformu.
 
-## Kurulum
+Platform; filmler için küratör/izleyici puan ayrımı, Bayesian ağırlıklı puan, backdrop/stills galerisi, ödül rozetleri ve takip akışı gibi keşif özelliklerinin yanında dashboard üzerinden içerik üretimi, moderasyon bildirimi ve kişi profili yönetimini kapsar.
+
+## Özellik Özeti
+
+- **Katalog & keşif:** Film detay sayfaları (poster/backdrop, fragman lightbox, ekip ve karakter rolleri, ödüller), on yıl/sıralama/sayfalama filtreleri, ödüllü film filtresi ve karta ödül rozetleri.
+- **Küresel arama:** Film, kişi, makale, röportaj ve koleksiyonlarda aynı anda arama (`/search` + `/api/search`), üst çubukta canlı öneriler.
+- **Editoryal içerik:** Makalelerde güvenli Markdown (başlık, alıntı, liste, tablo) ve `[[film:slug]]` film kartı gömme; röportajlarda otomatik Soru/Cevap blokları ve YouTube/Vimeo video oynatıcı; kapak görselleri.
+- **Etkileşim:** Eleştiri ve yorumlar (threaded), makale/röportaj yorum-beğeni-kaydetme, `/profile/bookmarks` sayfası.
+- **Moderasyon & bildirim:** Dashboard'dan film/makale/röportaj düzenleme, onay/red akışı, zorunlu red nedeni, moderasyon geçmişi ve içerik sahibine veritabanı bildirimi + üst çubuk zili.
+- **Festival arşivi:** `/festivals` altında festivale ve yıla göre ödül listeleri (Cannes, Oscar, Berlinale, BAFTA, TIFF, Antalya Altın Portakal); dashboard'dan ödül CRUD.
+- **Puanlama:** Küratör/Sinefil ve Genel İzleyici puanları ayrı kartlarda; önbellekli `weighted_rating`, ağırlıklı sıralama, yarım yıldız (0,5–5,0) histogramı, film içindeki puan grafikleri.
+- **Sosyal:** Açık profiller, Favori 4 Film vitrini, takip sistemi ve `/feed` aktivite akışı; Günün Filmi vitrini ve küratör koleksiyonları.
+- **Medya:** Backdrop hero görseli, "Film Kareleri" stills galerisi + lightbox; fragman ve röportaj videolarında YouTube (nocookie) + Vimeo embed ve sinema modu lightbox.
+- **Çok dillilik:** Arayüz dili seçimi, eleştiri/yorum çeviri alanları, film başlığı çevirileri.
+
+## Roller
+
+| Rol | Yetki özeti |
+| :--- | :--- |
+| `admin` | Her şey + kullanıcı rolü yönetimi |
+| `webadmin` | İçerik onay/red, düzenleme, ödül ve kişi yönetimi |
+| `yonetmen` / `yapimci` | Film künyesi ve röportaj gönderme, kendi içeriğini düzenleme |
+| `izleyici` | Eleştiri/yorum yazma, makale gönderme, kaydetme/beğenme |
+
+Profesyonel roller (`admin`, `webadmin`, `yonetmen`, `yapimci`) puanlamada **Küratör/Sinefil** grubu olarak sayılır (`User::isCritic()`).
+
+## Teknoloji
+
+| Katman | Teknoloji |
+| :--- | :--- |
+| Backend | PHP ^8.3, Laravel ^13.17 |
+| Frontend | Blade + Tailwind CSS v4 + Vite + Vanilla JS |
+| Veritabanı | MySQL (geliştirmede SQLite ile de çalışır) |
+| Kimlik doğrulama | Laravel Sanctum (API token) + web oturumu |
+| Markdown | `league/commonmark` (GFM, XSS'e karşı escape) |
+| Dış veri | TMDB API (zenginleştirme komutları; anahtar yoksa fallback JSON) |
+
+## Hızlı Başlangıç
+
+Gereksinimler: PHP 8.3+, Composer, Node.js, MySQL (veya SQLite).
 
 ```bash
 composer install
-npm install && npm run build
-cp .env.example .env   # DB ve TMDB_API_KEY ayarlarını yapın
+npm install
+cp .env.example .env      # DB_* ve TMDB_API_KEY değerlerini düzenleyin
 php artisan key:generate
 php artisan migrate --seed
+npm run build
 php artisan serve
 ```
 
-Seed sonrası veri zenginleştirme (TMDB anahtarı yoksa fallback JSON kullanılır):
+Uygulama varsayılan olarak `http://127.0.0.1:8000` adresinde açılır.
+
+### Ortam değişkenleri
+
+| Değişken | Açıklama |
+| :--- | :--- |
+| `DB_CONNECTION`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Veritabanı bağlantısı |
+| `TMDB_API_KEY` | TMDB zenginleştirme komutları için (opsiyonel; yoksa fallback verisi kullanılır) |
+| `CACHE_STORE` | Varsayılan `database`; testlerde `array` |
+
+## Seed ve Veri Zenginleştirme
 
 ```bash
-php artisan cinema:backfill-media
-php artisan cinema:enrich-credits
-php artisan cinema:enrich-people
-php artisan cinema:recalculate-ratings
-php artisan cinema:audit-data
+php artisan migrate --seed   # film kataloğu, kullanıcılar, makale/röportaj, ödüller
 ```
 
-- `FilmAwardSeeder` referans ödül verisini yükler (üretimde de çalıştırılabilir).
-- `DemoSocialSeeder` yalnızca `local`/`testing` ortamında çalışır; üretimde çalıştırmayın.
-
-## Test
+Seed sonrası medya ve künye verisini tamamlamak için:
 
 ```bash
-php artisan test
-npm run build
+php artisan cinema:backfill-media      # backdrop + stills (dry-run: --dry-run)
+php artisan cinema:enrich-credits      # senarist/DoP/besteci + karakter adları
+php artisan cinema:enrich-people       # kişi bio/fotoğraf/doğum/ülke
+php artisan cinema:recalculate-ratings # weighted_rating önbelleğini tazele
+php artisan cinema:audit-data          # doluluk raporu (--json destekler)
 ```
 
-## Notlar
+- Komutlar önce TMDB'yi dener; anahtar yoksa/geçersizse `database/seeders/data/*.json` fallback verilerini kullanır. Dolan alanlar `--force` olmadan ezilmez.
+- `FilmAwardSeeder` referans ödül verisini yükler (üretimde de çalıştırılabilir, idempotent).
+- `DemoSocialSeeder` (takip/koleksiyon/favori) **yalnızca `local`/`testing`** ortamında çalışır; üretimde çalıştırmayın.
 
-- TMDB anahtarı geçersizse zenginleştirme komutları `database/seeders/data/*.json` fallback verilerine düşer.
-- Closure tabanlı rotalar nedeniyle `route:cache` kullanılamaz; `config:cache` / `view:cache` önerilir.
-- Ayrıntılar: `markdown/document.md`, faz planları: `markdown/task0.md`–`markdown/task4.md`, eksik analizi: `markdown/yapilmayanlar.md`.
+## Yararlı Komutlar
+
+```bash
+php artisan test                 # 186 test, 818 assertion
+php artisan route:list           # rotalar (dashboard/media/notifications/search/festivals)
+npm run build                    # frontend derleme
+php artisan view:cache           # görünüm önbelleği (route:cache closure rotalar nedeniyle kullanılamaz)
+```
+
+## Dokümantasyon
+
+- Mimari ve faz özetleri: [`markdown/document.md`](markdown/document.md)
+- Faz planları ve kapanış notları: [`markdown/task0.md`](markdown/task0.md) – [`markdown/task4.md`](markdown/task4.md)
+- Notice karşılaştırması ve kapanış kanıtları: [`markdown/yapilmayanlar.md`](markdown/yapilmayanlar.md)
+- Kullanıcı hikâyeleri ve geliştirme notları: `markdown/user-stories.md`, `markdown/gelistirme.md`
+
+## Bilinen Sınırlamalar
+
+- TMDB anahtarı geçersizse zenginleştirme fallback JSON ile çalışır; geçerli anahtarla aynı komutlar gerçek TMDB verisiyle günceller.
+- Ahlat Ağacı için besteci kaydı bulunmadığından composer alanı 33/34 filmde doludur (uydurma veri yerine dürüst boşluk bırakıldı).
+- Katalogda Venedik ödüllü film bulunmadığından festival çeşitliliği Cannes/Oscar/Berlinale/BAFTA/TIFF/Antalya üzerinden sağlanmaktadır.
+- Closure tabanlı rotalar nedeniyle `route:cache` kullanılamaz; `config:cache` ve `view:cache` önerilir.
