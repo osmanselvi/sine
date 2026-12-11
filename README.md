@@ -99,4 +99,4 @@ npm run build
 
 - TMDB anahtarı geçersizse zenginleştirme komutları `database/seeders/data/*.json` fallback verilerine düşer.
 - Closure tabanlı rotalar nedeniyle `route:cache` kullanılamaz; `config:cache` / `view:cache` önerilir.
-- Ayrıntılar: `document.md`, faz planları: `task0.md`–`task4.md`, eksik analizi: `yapilmayanlar.md`.
+- Ayrıntılar: `markdown/document.md`, faz planları: `markdown/task0.md`–`markdown/task4.md`, eksik analizi: `markdown/yapilmayanlar.md`.

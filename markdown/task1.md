@@ -4,7 +4,7 @@
 **Durum:** ✅ Tamamlandı (11 Aralık 2026)
 **Dal:** `feat/p1a-editorial`
 **Doğrulama:** `tests/Feature/P1AEditorialInteractionsTest.php` (31 test) — tüm suite 65 test / 369 assertion yeşil.  
-**Kaynak:** `/var/www/sine/yapilmayanlar.md` — E1, E2, E3; `development-notice1.md` — 3.5  
+**Kaynak:** `/var/www/sine/markdown/yapilmayanlar.md` — E1, E2, E3; `development-notice1.md` — 3.5  
 **Bağımlılık:** `task0.md` (P0) tamamlanmış olmalı  
 **Hedef:** Notice 3.5'in "editoryal yayıncılık" eksiklerini kapatmak: içerik düzenleme, okuyucu etkileşimi ve zengin metin.
 

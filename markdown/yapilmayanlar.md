@@ -1,7 +1,7 @@
 # Cinema Culture — `development-notice1.md` Karşılaştırma Raporu: Yapılmayanlar
 
 **Tarih:** 11 Aralık 2026  
-**İncelenen notice:** `/var/www/sine/development-notice1.md` (Development Notice II — Faz 2 Mimari ve Ürün Denetim Raporu)  
+**İncelenen notice:** `/var/www/sine/markdown/development-notice1.md` (Development Notice II — Faz 2 Mimari ve Ürün Denetim Raporu)  
 **İncelenen site:** `/var/www/sine` Laravel uygulaması, MySQL `cine_db`, yerel çalışan kopya (`http://127.0.0.1:8123`)  
 **Yöntem:** Notice maddelerinin `routes`, controller, model, migration, Blade, JavaScript ve MySQL verileriyle karşılaştırılması; canlı sayfa çıktılarının ve feature testlerinin kontrol edilmesi.
 

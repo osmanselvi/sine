@@ -4,7 +4,7 @@
 **Durum:** ✅ Tamamlandı (11 Aralık 2026)
 **Dal:** `feat/p3-data-performance-qa`
 **Doğrulama:** P3 testleri (35 test) — tüm suite 186 test / 818 assertion yeşil; `cinema:audit-data` canlı raporu kapanış notunda.  
-**Kaynak:** `/var/www/sine/yapilmayanlar.md` — 4.2, 4.3, 4.4, 4.6; `development-notice1.md` — 3.2, 3.3, 3.10 ve Faz F  
+**Kaynak:** `/var/www/sine/markdown/yapilmayanlar.md` — 4.2, 4.3, 4.4, 4.6; `development-notice1.md` — 3.2, 3.3, 3.10 ve Faz F  
 **Bağımlılık:** `task3.md` (P2) tamamlanmış olmalı  
 **Hedef:** Mekanizmaları gerçek veriyle doldurmak, performansı iyileştirmek ve tüm notice maddelerini kapanışa taşımak.
 

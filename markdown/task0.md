@@ -2,7 +2,7 @@
 
 **Faz:** P0  
 **Durum:** ✅ Tamamlandı (11 Aralık 2026)  
-**Kaynak:** `/var/www/sine/yapilmayanlar.md` — P0 bölümü  
+**Kaynak:** `/var/www/sine/markdown/yapilmayanlar.md` — P0 bölümü  
 **Hedef:** Notice'teki güvenlik ve moderasyon açıklarını kapatmak; yeni özellik geliştirmeye geçmeden önce veri sızıntısı ve kötüye kullanım risklerini ortadan kaldırmak.
 
 ---

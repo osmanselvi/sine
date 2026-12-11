@@ -4,7 +4,7 @@
 **Durum:** ✅ Tamamlandı (11 Aralık 2026)
 **Dal:** `feat/p1b-notifications-search-awards`
 **Doğrulama:** `P1BNotificationsTest` + `P1BSearchTest` + `P1BAwardsTest` (41 test) — tüm suite 106 test / 533 assertion yeşil.  
-**Kaynak:** `/var/www/sine/yapilmayanlar.md` — E4, E8, E9; `development-notice1.md` — 3.3, 3.9, 3.10  
+**Kaynak:** `/var/www/sine/markdown/yapilmayanlar.md` — E4, E8, E9; `development-notice1.md` — 3.3, 3.9, 3.10  
 **Bağımlılık:** `task1.md` (P1-A) tamamlanmış olmalı  
 **Hedef:** İçerik üreticisine geri bildirim, tüm platformda arama ve festival/ödül keşfini çalışır hale getirmek.
 

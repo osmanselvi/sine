@@ -4,7 +4,7 @@
 **Durum:** ✅ Tamamlandı (11 Aralık 2026)
 **Dal:** `feat/p2-media-rating-social`
 **Doğrulama:** `P2MediaTest` + `P2RatingTest` + `P2SocialFeedTest` + `P2DiscoveryTest` + `VideoEmbedTest` (41 test) — tüm suite 151 test / 696 assertion yeşil.  
-**Kaynak:** `/var/www/sine/yapilmayanlar.md` — E5, E6, E7, E10, 4.5; `development-notice1.md` — 3.4, 3.7, 3.8, 3.9  
+**Kaynak:** `/var/www/sine/markdown/yapilmayanlar.md` — E5, E6, E7, E10, 4.5; `development-notice1.md` — 3.4, 3.7, 3.8, 3.9  
 **Bağımlılık:** `task2.md` (P1-B) tamamlanmış olmalı  
 **Hedef:** Görsel/işitsel medya deneyimini, puanlama motorunu, sosyal akışı ve on yıl gezginini notice seviyesine çıkarmak.
 
